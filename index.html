@@ -8,24 +8,35 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Is the Shroud of Turin real? Check the evidence yourself">
 <meta property="og:description" content="Is the Shroud of Turin real? Compare the dating tests, the theories of how the image formed, and 22 popular claims checked against their sources.">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://cr8ton.github.io/shroud-of-turin/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%236d0f1f'/%3E%3Crect x='11' y='4' width='10' height='24' fill='%23e6d3a7'/%3E%3C/svg%3E">
-<meta name="claude:search" content="An interactive explainer on the Shroud of Turin for skeptics. Explore a drawing of the cloth, compare the dates each test gave, see how three radiocarbon labs agreed or disagreed, change the temperature behind the X-ray date, compare theories of how the image formed, and filter popular claims by how well they hold up. Crimson and linen colours. Also a claim checker, evidence map or fact check.">
+<meta name="claude:search" content="An interactive explainer on the Shroud of Turin for skeptics. Explore a drawing of the cloth, compare the dates each test gave, see how three radiocarbon labs agreed or disagreed, change the temperature behind the X-ray date, compare theories of how the image formed, and filter popular claims by how well they hold up. Set in a candlelit rock tomb. Also a claim checker, evidence map or fact check.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Marcellus&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0c0f);--ink:light-dark(#24110f,#f6ece0);--soft:light-dark(#655250,#cbb7ac);--line:light-dark(#dccfc9,#4b2d31);--hot:light-dark(#8c1328,#f0c987);--band:light-dark(#f3e6c8,#2b1519);--red:#6d0f1f;--linen:#e6d3a7}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#170d08;--ink:#f6ead8;--soft:#d3bca0;--line:#5a4030;--hot:#f0c987;--panel:rgba(23,13,8,.92);--red:#6d0f1f;--linen:#e6d3a7}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-section,header,footer{padding:clamp(36px,5vw,68px) max(5vw,16px)}
-section>*,header>*,footer>*{max-width:1240px;margin-inline:auto}
+body{margin:0;background:#0d0704;color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+section,.panel,footer{padding:clamp(28px,4vw,60px) clamp(16px,4vw,56px);width:min(1352px,100% - 2*clamp(8px,2.5vw,40px));margin:0 auto clamp(48px,11vh,120px);background:var(--panel);border:1px solid rgba(240,201,135,.18);border-radius:4px;box-shadow:0 18px 60px rgba(0,0,0,.55)}
+section>*,footer>*{max-width:1240px;margin-inline:auto}
+.tomb{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#0d0704;pointer-events:none}
+.scene{position:absolute;left:50%;top:50%;width:max(100vw,177.78lvh);aspect-ratio:16/9;transform:translate(-50%,-50%)}
+.glow,.glow img{position:absolute;inset:0;width:100%;height:100%}.glow+.glow{mix-blend-mode:plus-lighter}
+.glow{animation:flicker 5.3s infinite}.glow+.glow{animation:flicker 7.1s -2.4s infinite}
+@keyframes flicker{0%,100%{opacity:1}9%{opacity:.93}14%{opacity:.98}27%{opacity:.88}33%{opacity:.97}48%{opacity:.92}55%{opacity:1}68%{opacity:.86}74%{opacity:.95}88%{opacity:.9}}
+.flame{position:absolute;width:.95%;aspect-ratio:1/2.7;transform-origin:50% 100%;translate:-50% -100%;border-radius:50% 50% 46% 46%/72% 72% 28% 28%;background:radial-gradient(ellipse at 50% 78%,#fffbe8 0 26%,#ffdc8a 46%,#ff9a35 72%,rgba(255,110,20,0) 100%);filter:blur(.4px);box-shadow:0 0 26px 9px rgba(255,170,75,.42);animation:sway 2.9s infinite ease-in-out}
+@keyframes sway{0%,100%{transform:none}22%{transform:skewX(3deg) scaleY(1.07)}41%{transform:skewX(-2deg) scaleY(.94)}63%{transform:skewX(-4deg) scaleY(1.04)}82%{transform:skewX(2deg) scaleY(.97)}}
+.still .glow,.still .flame{animation-play-state:paused}
+.stage{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:clamp(28px,6vh,64px) 20px clamp(24px,5vh,48px);background:linear-gradient(rgba(10,5,2,.78),rgba(10,5,2,.3) 30%,transparent 42% 60%,rgba(10,5,2,.78) 80% 88%,transparent)}
+.stage h1{max-width:20ch;text-shadow:0 2px 18px #000}.stage p{font-size:19px;max-width:58ch;margin:0 auto 14px;text-shadow:0 1px 10px #000}
+.stage button{color:var(--linen);background:rgba(20,11,6,.7)}
 h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}
 h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400}
-h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:19px;line-height:1.3}
-section>h2,header>h1,footer>h2{margin-inline:auto}
+h1{font-size:clamp(36px,5.6vw,66px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:19px;line-height:1.3}
+section>h2,footer>h2{margin-inline:auto}
 p{margin:.6em 0;max-width:68ch}
-section>p,header>p,footer>p{max-width:1240px;margin-inline:auto}section>p>span,header>p>span,footer>p>span{display:block;max-width:68ch}
+section>p,footer>p{max-width:1240px;margin-inline:auto}section>p>span,footer>p>span{display:block;max-width:68ch}
 a{color:var(--hot);text-underline-offset:3px}
 small,.note{font-size:14px;color:var(--soft)}
 button{font:600 15px/1.2 Figtree,system-ui,sans-serif;min-height:44px;padding:8px 15px;border-radius:6px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer}
@@ -33,13 +44,11 @@ button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:va
 :focus-visible{outline:3px solid var(--hot);outline-offset:3px}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-block:18px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px 48px;margin-top:20px}
-header{background:var(--red);color:#fff;--hot:var(--linen);--bg:var(--red);--soft:#ecd3cc}
 .scroll{overflow-x:auto}
 #cloth{display:block;width:100%;min-width:700px;height:auto;margin-top:24px}
 #art{transition:filter .5s}#cloth.neg #art{filter:grayscale(1) invert(1) contrast(1.25)}
 .pin{cursor:pointer}.pin circle{fill:var(--red);stroke:#fff;stroke-width:2}.pin text{fill:#fff;font:700 12px Figtree,sans-serif;text-anchor:middle}.pin.on circle{fill:#fff;stroke:var(--red)}.pin.on text{fill:var(--red)}
 #spot{min-height:8.5em}#spot p{font-size:18px}
-.band{background:var(--band)}
 .date{padding:14px 0;border-top:1px solid var(--line)}
 .date b{display:block}
 .track{position:relative;height:26px;margin-top:6px;background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat}
@@ -59,16 +68,22 @@ input[type=range]{width:100%;height:44px;accent-color:var(--hot)}
 #theories article{border-top:1px solid var(--line);padding:20px 0;display:grid;gap:10px 32px}
 #theories p{margin:0;font-size:16px}#theories b{display:block;font-size:14px;color:var(--hot)}
 #theories .faith,#claims .faith{border-left:3px solid var(--hot);padding-left:12px}.faith b{display:block;font-size:14px;color:var(--hot)}
+@media(max-aspect-ratio:1/1){.scene{transform:translate(-37%,-50%)}}
 @media(min-width:860px){#theories .faith{grid-column:2/-1}#theories article{grid-template-columns:1fr 1.7fr 1.7fr 1.2fr}}
 ul{padding-left:1.1em;margin:.8em 0}li{margin:.55em 0;max-width:66ch}
-footer{background:var(--red);color:#fff;--hot:var(--linen);--soft:#ecd3cc}
 footer ul{margin-inline:auto;columns:2 380px;column-gap:48px}footer li{font-size:15px;break-inside:avoid}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 
+<div class="tomb" id="tomb" aria-hidden="true"><div class="scene">
+<div class="glow"><img src="tomb-left.webp" width="1920" height="1080" alt="" fetchpriority="high"><i class="flame" style="left:8.05%;top:57.81%;width:0.92%;animation-duration:2.30s;animation-delay:-0.0s"></i><i class="flame" style="left:10.81%;top:64.13%;width:0.95%;animation-duration:2.67s;animation-delay:-0.7s"></i><i class="flame" style="left:1.85%;top:66.70%;width:0.97%;animation-duration:3.04s;animation-delay:-1.4s"></i><i class="flame" style="left:28.33%;top:47.68%;width:0.76%;animation-duration:3.41s;animation-delay:-2.1s"></i></div>
+<div class="glow"><img src="tomb-right.webp" width="1920" height="1080" alt=""><i class="flame" style="left:73.72%;top:45.99%;width:0.74%;animation-duration:2.30s;animation-delay:-0.4s"></i><i class="flame" style="left:70.30%;top:50.30%;width:0.76%;animation-duration:2.67s;animation-delay:-1.1s"></i><i class="flame" style="left:95.20%;top:73.86%;width:0.96%;animation-duration:3.04s;animation-delay:-1.8s"></i><i class="flame" style="left:98.49%;top:78.78%;width:0.93%;animation-duration:3.41s;animation-delay:-2.5s"></i><i class="flame" style="left:89.50%;top:82.49%;width:0.92%;animation-duration:3.78s;animation-delay:-3.2s"></i></div>
+</div></div>
 <header>
-<h1>Is the Shroud of Turin real? Check the evidence yourself</h1>
-<p><span>Neither side has closed the case. The image still has no fully accepted explanation, and the best-known test dates the linen to the Middle Ages. Pick a spot on the cloth to see what was found there.</span></p>
+<div class="stage"><h1>Is the Shroud of Turin real? Check the evidence yourself</h1>
+<div><p>Neither side has closed the case. The image still has no fully accepted explanation, and the best-known test dates the linen to the Middle Ages.</p>
+<button id="still" aria-pressed="false">Stop the flicker</button></div></div>
+<div class="panel"><h2>Pick a spot on the cloth to see what was found there</h2>
 <div class="scroll" id="clothbox" tabindex="0" role="region" aria-label="Drawing of the Shroud, scrolls sideways on small screens">
 <svg id="cloth" viewBox="0 0 880 220" role="img" aria-label="Drawing of the Shroud: front and back images of a man lie head to head on a long linen cloth">
 <defs>
@@ -96,7 +111,7 @@ footer ul{margin-inline:auto;columns:2 380px;column-gap:48px}footer li{font-size
 <div class="row" id="spots"></div>
 <div id="spot" aria-live="polite"></div>
 <p class="note"><span>Drawing, not a photograph. Marker positions are approximate. The real cloth is about 4.4 by 1.1 metres.</span></p>
-</header>
+</div></header>
 
 <section id="dates">
 <h2>The tests disagree by about 1,300 years</h2>
@@ -106,7 +121,7 @@ footer ul{margin-inline:auto;columns:2 380px;column-gap:48px}footer li{font-size
 <p class="note"><span>Dashed bars rest on methods or samples that other specialists have not accepted. The X-ray range is worked out from the paper's age of 20.2 ± 0.8 centuries. Vanillin loss also depends on storage temperature, and Rogers himself asked for new carbon dates.</span></p>
 </section>
 
-<section id="labs" class="band">
+<section id="labs">
 <h2>The three 1988 labs matched on every cloth except the Shroud</h2>
 <p><span>Each lab also dated three control cloths of known age. Switch between them. This is the best scientific reason to ask for a retest. It is not proof of a first-century date.</span></p>
 <div class="row" id="samples"></div>
@@ -126,7 +141,7 @@ footer ul{margin-inline:auto;columns:2 380px;column-gap:48px}footer li{font-size
 <p class="note"><span>Simplified calculation for this page. It uses the study's activation energy (118.9 kJ/mol), holds humidity at 55%, and keeps the last seven centuries in Europe fixed. The authors ask for more samples and blind repeats at other labs.</span></p>
 </section>
 
-<section id="image" class="band">
+<section id="image">
 <h2>Light is one of several theories for the image, and none is proven</h2>
 <p><span>Each theory explains some features of the image and fails on others. Ultraviolet light is the closest lab match for the colour of single fibres. It has not made a body image, and nobody has found a source for it.</span></p>
 <div class="two"><div><h3>If you allow for a miracle</h3><p>Many Christians believe the light came from the resurrection of Jesus. On that view, having no natural source is not a problem. It is what you would expect. Science looks for natural causes, so finding none does not rule out a supernatural one.</p></div>
@@ -143,7 +158,7 @@ footer ul{margin-inline:auto;columns:2 380px;column-gap:48px}footer li{font-size
 <div id="claims"></div>
 </section>
 
-<section id="sides" class="band">
+<section id="sides">
 <h2>The best case each way</h2>
 <div class="two"><div><h3>Reasons to take it seriously</h3><ul>
 <li>The 1978 research team found no paint, dye or stain that explains the image.</li>
@@ -173,7 +188,7 @@ footer ul{margin-inline:auto;columns:2 380px;column-gap:48px}footer li{font-size
 <p><span>Even a firm first-century date would show how old the linen is, not whose body it held. Whether it wrapped Jesus, and whether he rose, goes beyond what a lab can measure. A lab cannot rule it out either. That part is yours to weigh.</span></p>
 </section>
 
-<section id="contribute" class="band">
+<section id="contribute">
 <h2>Help keep this page current</h2>
 <p><span>Research on the Shroud continues. If you know a study we missed or see a mistake, send it in. Peer-reviewed papers and original documents are best, and evidence from every side is welcome. A free GitHub account is needed.</span></p>
 <ul>
@@ -285,6 +300,7 @@ const heat=()=>{const t=+$('temp').value,n=early(t),y=Math.round((2022-(7+n)*100
 $('temp').oninput=heat;heat();
 
 const faith=t=>t?`<p class="faith"><b>If it was the resurrection</b>${t}</p>`:'';
+$('still').onclick=e=>e.target.setAttribute('aria-pressed',$('tomb').classList.toggle('still'));
 /* image theories */
 $('theories').innerHTML=[
 ['Ultraviolet light or other energy','Far-ultraviolet laser pulses coloured only the thin outer skin of linen fibres, with coloured fibres beside plain ones. Light also works without touching.','No known natural event makes such pulses. Even supporters say a dead body cannot. In 1984 a glowing plaster face gave either one flat tone or a blurred relief.','Small pieces of linen. No body image.',['laser','jack84','decaro24'],'The missing natural source is not a problem here. A dead body cannot give off this light, but the claim is that Jesus did not stay dead. An act of God would not be limited to what a lab, a laser or a plaster face can do. This is a matter of faith, and the tests neither prove it nor rule it out.'],
