@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://cr8ton.github.io/shroud-of-turin/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%236d0f1f'/%3E%3Crect x='11' y='4' width='10' height='24' fill='%23e6d3a7'/%3E%3C/svg%3E">
-<meta name="claude:search" content="An interactive explainer on the Shroud of Turin for skeptics. Explore a drawing of the cloth, compare the dates each test gave, see how three radiocarbon labs agreed or disagreed, change the temperature behind the X-ray date, compare theories of how the image formed, and filter popular claims by how well they hold up. Set in a candlelit rock tomb. Also a claim checker, evidence map or fact check.">
+<meta name="claude:search" content="An interactive explainer on the Shroud of Turin for skeptics. Explore a 1931 photograph of the cloth and slide between the original and its negative, compare the dates each test gave, see how three radiocarbon labs agreed or disagreed, change the temperature behind the X-ray date, compare theories of how the image formed, and filter popular claims by how well they hold up. Set in a candlelit rock tomb. Also a claim checker, evidence map or fact check.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Figtree:wght@400;600;700&family=Marcellus&display=swap">
 <style>
@@ -189,16 +189,21 @@ ul.links li::before{content:"◆";position:absolute;left:2px;top:13px;font-size:
 footer.panel{margin-bottom:clamp(28px,6vh,56px)}
 footer ul{padding-left:1.1em;columns:2 380px;column-gap:48px}footer li{font-size:15px;margin:.55em 0;break-inside:avoid}
 
-#photobox img{display:block;width:100%;min-width:700px;height:auto}
-
-/* interactive cloth drawing */
+/* photo with a moving line between original and negative */
 .scroll{overflow-x:auto}
-#cloth{display:block;width:100%;min-width:700px;height:auto}
-#art{transition:filter .5s}#cloth.neg #art{filter:grayscale(1) invert(1) contrast(1.25)}
-.pin{cursor:pointer}.pin circle{fill:var(--red);stroke:#fff;stroke-width:2}.pin text{fill:#fff;font:700 12px Figtree,sans-serif;text-anchor:middle}.pin.on circle{fill:#fff;stroke:var(--red)}.pin.on text{fill:var(--red)}
+#cloth{--x:42%;position:relative;min-width:900px;overflow:hidden;cursor:ew-resize}
+#cloth img{display:block;width:100%;height:auto}
+#cloth #negative{position:absolute;inset:0;height:100%;clip-path:inset(0 0 0 var(--x))}
+#pins{position:absolute;inset:0;width:100%;height:100%}
+#split{position:absolute;inset:0;pointer-events:none;transform:translateX(var(--x))}
+#split i{position:absolute;top:0;bottom:0;left:-1px;width:2px;background:var(--hot);box-shadow:0 0 0 1px rgba(13,7,4,.6)}
+#split span{position:absolute;bottom:8px;left:0;transform:translateX(-50%);display:flex;gap:12px}
+#split b{font-size:12px;line-height:1;padding:5px 8px;border-radius:3px;background:rgba(13,7,4,.88);color:var(--hot);width:72px;text-align:center}
+label[for=splitat]{display:flex;align-items:center;gap:14px;padding:4px 6px 0;font-size:14px;font-weight:600;white-space:nowrap}
+.pin{cursor:pointer}.pin circle{fill:var(--red);stroke:#fff;stroke-width:3}.pin path{stroke:#fff;stroke-width:3;fill:none;filter:drop-shadow(0 0 2px #000)}.pin text{fill:#fff;font:700 22px Figtree,sans-serif;text-anchor:middle}.pin.on circle{fill:#fff;stroke:var(--red)}.pin.on text{fill:var(--red)}
 #spot{min-height:8.5em}#spot p{font-size:18px}
 /* these shapes are clipped, so the focus ring has to sit inside them */
-#photobox:focus-visible,#clothbox:focus-visible,nav.plates a:focus-visible,.btn:focus-visible{outline-offset:-5px}
+#clothbox:focus-visible,nav.plates a:focus-visible,.btn:focus-visible{outline-offset:-5px}
 
 /* theories and claims */
 #claims{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:0 44px}
@@ -236,37 +241,18 @@ footer ul{padding-left:1.1em;columns:2 380px;column-gap:48px}footer li{font-size
 
 <section class="panel" id="clothpanel">
 <p class="eyebrow">The cloth itself</p>
-<h2>See the real cloth, front and back</h2>
-<figure class="cloth" style="margin-top:22px">
-<div class="scroll" id="photobox" tabindex="0" role="region" aria-label="Photograph of the Shroud, scrolls sideways on small screens"><img src="shroud-1931.webp" width="1800" height="457" loading="lazy" alt="Full-length 1931 photograph of the Shroud of Turin. The faint front image is on the left and the back image on the right, meeting at the head. Two scorched lines with triangular patches run the length of the cloth."></div>
-<figcaption>Photograph: Giuseppe Enrie, 1931, via <a href="https://commons.wikimedia.org/wiki/File:Shroudofturin_rotated.jpg">Wikimedia Commons</a>, where it is listed as public domain. Edges trimmed. It shows the patches sewn on after the 1532 fire, which were removed in 2002.</figcaption></figure>
-<h2 style="margin-top:40px">Pick a spot on the cloth to see what was found there</h2>
-<figure class="cloth" style="margin-top:22px">
-<div class="scroll" id="clothbox" tabindex="0" role="region" aria-label="Drawing of the Shroud, scrolls sideways on small screens">
-<svg id="cloth" viewBox="0 0 880 220" role="img" aria-label="Drawing of the Shroud: front and back images of a man lie head to head on a long linen cloth">
-<defs>
-<pattern id="weave" width="12" height="8" patternUnits="userSpaceOnUse"><path d="M0 8 6 0 12 8M0 4 3 0M9 0l3 4" fill="none" stroke="#a98d57" stroke-opacity=".32"/></pattern>
-<filter id="soft" x="-20%" y="-10%" width="140%" height="120%"><feGaussianBlur stdDeviation="3"/></filter>
-<filter id="face" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.1"/></filter>
-<g id="man" fill="#80501f" filter="url(#soft)">
-<path d="M-15 60Q-46 62-48 82L-38 150-33 196-30 262-23 336-7 336-3 262 0 206 3 262 7 336 23 336 30 262 33 196 38 150 48 82Q46 62 15 60Z" opacity=".5"/>
-<ellipse cx="0" cy="28" rx="18" ry="26" opacity=".5"/>
-<path d="M-6 2Q-24 6-22 34-21 50-28 66L-15 64Q-13 40-14 16ZM6 2Q24 6 22 34 21 50 28 66L15 64Q13 40 14 16ZM-10 48H10V68H-10Z" opacity=".62"/>
-<path d="M-26 92Q0 106 26 92L22 122Q0 130-22 122ZM-27 222-7 222-9 250-24 250ZM27 222 7 222 9 250 24 250Z" opacity=".4"/>
-</g></defs>
-<g id="art">
-<rect width="880" height="220" fill="#e3cf9f"/><rect width="880" height="220" fill="url(#weave)"/>
-<path d="M0 0H880V14Q440 4 0 16Z" fill="#b99a5e" opacity=".35"/>
-<g transform="translate(428 110) rotate(90)"><use href="#man"/>
-<g fill="none" stroke="#80501f" stroke-width="13" stroke-linecap="round" filter="url(#soft)" opacity=".62"><path d="M-46 84-55 140 9 187M46 84 55 140-9 181"/></g>
-<g filter="url(#face)" fill="#5d3510" opacity=".8"><path d="M-12 21h9v3h-9zM3 21h9v3H3zM-2 22h4l2 14h-8zM-9 40Q0 36 9 40L7 43Q0 40-7 43ZM-9 47Q0 51 9 47L5 58H-5Z"/><ellipse cx="-7" cy="27" rx="4" ry="2"/><ellipse cx="7" cy="27" rx="4" ry="2"/></g>
-<g fill="#8c1d16" opacity=".85"><path d="M1 6q5 2 1 5 5 2 1 6l-2-1q2-3-1-4 2-3 0-4zM25 108q9 2 7 14l-3 18-5-9zM-8 178l8 2-4 12-3-3zM-46 128l5 1-2 22-4-6zM46 126l5 2-4 22-4-5zM-14 322l5 2-3 12-4-2zM12 318l5 2-4 14-4-2z"/></g></g>
-<g transform="translate(452 110) rotate(-90)"><use href="#man"/>
-<g stroke="#8c1d16" stroke-width="2.4" stroke-linecap="round" opacity=".6" id="lash"></g>
-<path d="M-28 176Q0 168 28 177L26 181Q0 174-27 181Z" fill="#8c1d16" opacity=".7"/></g>
-<g fill="#4a2a12"><path d="M0 48H880v3H0zM0 169H880v3H0z" opacity=".55"/><path d="M92 36l26 14-26 14zM92 156l26 14-26 14zM318 36l-24 14 24 14zM318 156l-24 14 24 14zM562 36l24 14-24 14zM562 156l24 14-24 14zM788 36l-26 14 26 14zM788 156l-26 14 26 14z" opacity=".78"/></g>
-</g><g id="pins"></g></svg></div>
-<figcaption>Drawing, not a photograph. Marker positions are approximate. The real cloth is about 4.4 by 1.1 metres.</figcaption></figure>
+<h2>Pick a spot on the cloth to see what was found there</h2>
+<p>Move your mouse over the photo, or tap it, to move the line. The left side shows the original 1931 photograph. The right side shows it as a negative.</p>
+<figure class="cloth" style="margin-top:18px">
+<div class="scroll" id="clothbox" tabindex="0" role="region" aria-label="Photograph of the Shroud, scrolls sideways on small screens">
+<div id="cloth">
+<img src="shroud-1931.webp" width="1800" height="457" alt="Full-length 1931 photograph of the Shroud of Turin. The faint front image is on the left and the back image on the right, meeting at the head. Two scorched lines with triangular patches run the length of the cloth.">
+<img id="negative" src="shroud-1931-negative.webp" width="1800" height="457" alt="The same photograph as a negative. The face and body appear light against a dark cloth.">
+<svg viewBox="0 0 1800 457" aria-hidden="true" id="pins"></svg>
+<div id="split" aria-hidden="true"><i></i><span><b>Original</b><b>Negative</b></span></div>
+</div></div>
+<label for="splitat">Move the line <input type="range" id="splitat" min="0" max="100" step="0.5" value="42"></label>
+<figcaption>Photograph: Giuseppe Enrie, 1931, via <a href="https://commons.wikimedia.org/wiki/File:Shroudofturin_rotated.jpg">Wikimedia Commons</a>, where it is listed as public domain. Edges trimmed. The negative was made from it for this page, and is not flipped left to right as a film negative would be. Marker positions are approximate. The photo shows the patches sewn on after the 1532 fire, which were removed in 2002. The real cloth is about 4.4 by 1.1 metres.</figcaption></figure>
 <div class="row" id="spots"></div>
 <div id="spot" aria-live="polite"></div>
 <div class="stats">
@@ -429,25 +415,28 @@ video:['Michael Knowles with Dr. Jeremiah Johnston','https://www.youtube.com/wat
 const a=k=>k.startsWith('@')?`<a href="${yt(k.slice(1).split('|')[0])}">Video at ${k.split('|')[1]}</a>`:`<a href="${L[k][1]}">${L[k][0]}</a>`;
 
 /* cloth */
-$('lash').innerHTML=[70,84,98,112,126,140,156,200,216,232,248,266,284].flatMap(y=>[-26,-15,15,26].map((x,i)=>`<path d="M${x+(y%3)} ${y+i%2*5}l${x<0?3:-3} 4"/>`)).join('');
 const S=[
-['Tested corner',30,196,'One corner supplied the 1988 strip','The labs shared a strip of about 1 by 7 cm. It was cut from one site, which the report says was clear of patches and charring. The 2022 X-ray thread came from the same area. So "they only tested one spot" is true, and it applies to both dates.'],
-['Face',402,72,'The face looks more lifelike as a negative','Light and dark are reversed on the cloth, which drew wide attention after it was first photographed in 1898. Image darkness also carries depth, so an image analyser turned it into a relief in the 1970s. Use the negative button to see the reversal.'],
-['Wrist and arms',222,78,'The stains test positive for blood parts','The 1978 team reported hemoglobin and serum albumin. Microscopist Walter McCrone examined samples and saw pigment, not blood. Whether the blood is human is still argued.'],
-['Side',300,192,'A wound that matches the Gospel account','A large stain sits at the ribs, as in John 19:34. A match with the story fits a real burial. It also fits an artist who knew the story.'],
-['Back',566,192,'Marks like whip wounds cover the back','Many small paired marks run from shoulders to legs. The 1978 team said direct contact with a body could explain these marks, but could not explain the detailed image of the face.'],
-['Burns',775,50,'Fire damage from 1532','Heat and molten silver burned through the folded cloth, leaving pairs of holes that were later patched. The 1988 sample was taken away from these visible patches.']];
-$('pins').innerHTML=S.map((s,i)=>`<g class="pin" data-i="${i}"><circle cx="${s[1]}" cy="${s[2]}" r="11"/><text x="${s[1]}" y="${s[2]+4}">${i+1}</text></g>`).join('');
-$('spots').innerHTML=S.map((s,i)=>`<button data-i="${i}" id="spot-${i}">${i+1}. ${s[0]}</button>`).join('')+'<button id="neg" aria-pressed="false">See as a negative</button>';
-const T={1:[402,94],2:[241,106],3:[314,146],4:[578,146]};
-$('pins').insertAdjacentHTML('afterbegin',Object.keys(T).map(i=>`<path d="M${S[i][1]} ${S[i][2]}L${T[i]}" stroke="#6d0f1f" stroke-width="2"/>`).join(''));
-const pick=(i,move)=>{const s=S[i];$('spot').innerHTML=`<h3>${s[3]}</h3><p>${s[4]}</p>`;
+['Tested corner',88,20,150,62,'One corner supplied the 1988 strip','The labs shared a strip of about 1 by 7 cm. It was cut from one site, which the report says was clear of patches and charring. The 2022 X-ray thread came from the same area. So "they only tested one spot" is true, and it applies to both dates.'],
+['Face',755,215,835,62,'The face looks more lifelike as a negative','Light and dark are reversed on the cloth, which drew wide attention after it was first photographed in 1898. Image darkness also carries depth, so an image analyser turned it into a relief in the 1970s. Move the line across the face to see the reversal.'],
+['Wrist and arms',480,196,440,88,'The stains test positive for blood parts','The 1978 team reported hemoglobin and serum albumin. Microscopist Walter McCrone examined samples and saw pigment, not blood. Whether the blood is human is still argued.'],
+['Side',612,288,540,392,'A wound that matches the Gospel account','A large stain sits at the ribs, as in John 19:34. A match with the story fits a real burial. It also fits an artist who knew the story.'],
+['Back',1130,250,1290,290,'Marks like whip wounds cover the back','Many small paired marks run from shoulders to legs. The 1978 team said direct contact with a body could explain these marks, but could not explain the detailed image of the face.'],
+['Burns',1535,150,1610,205,'Fire damage from 1532','Heat and molten silver burned through the folded cloth, leaving pairs of holes that were later patched. The 1988 sample was taken away from these visible patches.']];
+$('pins').innerHTML=S.map((s,i)=>`<g class="pin" data-i="${i}"><path d="M${s[3]} ${s[4]}L${s[1]} ${s[2]}"/><circle cx="${s[3]}" cy="${s[4]}" r="20"/><text x="${s[3]}" y="${s[4]+8}">${i+1}</text></g>`).join('');
+$('spots').innerHTML=S.map((s,i)=>`<button data-i="${i}" id="spot-${i}">${i+1}. ${s[0]}</button>`).join('');
+const cloth=$('cloth'),box=$('clothbox');
+const split=x=>{x=Math.min(100,Math.max(0,x));cloth.style.setProperty('--x',x+'%');$('splitat').value=x};
+const splitAt=e=>{const r=cloth.getBoundingClientRect();split((e.clientX-r.left)/r.width*100)};
+cloth.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')splitAt(e)});
+const pick=i=>{const s=S[i];$('spot').innerHTML=`<h3>${s[5]}</h3><p>${s[6]}</p>`;
  document.querySelectorAll('#spots [data-i]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
- document.querySelectorAll('.pin').forEach(p=>p.classList.toggle('on',p.dataset.i==i));
- const b=$('clothbox');if(move)b.scrollTo({left:s[1]/880*b.scrollWidth-b.clientWidth/2})};
-for(const id of['spots','pins'])$(id).addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(t)pick(+t.dataset.i,1)});
-$('neg').onclick=e=>e.target.setAttribute('aria-pressed',$('cloth').classList.toggle('neg'));
-pick(0);
+ document.querySelectorAll('.pin').forEach(p=>p.classList.toggle('on',p.dataset.i==i))};
+const centre=x=>box.scrollTo({left:x*box.scrollWidth-box.clientWidth/2});
+/* a tap moves the line, unless it lands on a pin */
+cloth.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(t)pick(+t.dataset.i);else splitAt(e)});
+$('spots').addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(!t)return;const x=S[t.dataset.i][1]/1800;pick(+t.dataset.i);split(x*100);centre(x)});
+$('splitat').oninput=e=>{split(+e.target.value);centre(e.target.value/100)};
+pick(1);split(42);centre(.42);
 
 /* dates */
 const lo=-1000,hi=2000,X=y=>(y-lo)/(hi-lo)*100;
