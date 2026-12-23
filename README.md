@@ -11,6 +11,7 @@ Research continues, so this page should too. You do not need to code.
 - **Know a study we missed, or found a mistake?** [Suggest a source or correction](https://github.com/cr8ton/shroud-of-turin/issues/new/choose).
 - **Can edit HTML?** Everything is in `index.html`. Send a pull request with one change at a time.
 - **Find it useful?** Star the repository so others can find it.
+- **Want to support the work?** [Buy me a coffee](https://buymeacoffee.com/cr8ton). Donations do not affect how claims are labelled.
 
 ## What counts as a good source
 
