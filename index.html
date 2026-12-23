@@ -10,7 +10,7 @@
 <meta property="og:description" content="Is the Shroud of Turin real? Compare the dating tests, the theories of how the image formed, and 22 popular claims checked against their sources.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%236d0f1f'/%3E%3Crect x='11' y='4' width='10' height='24' fill='%23e6d3a7'/%3E%3C/svg%3E">
-<meta name="claude:search" content="An interactive explainer on the Shroud of Turin for skeptics. Explore a drawing of the cloth, compare the dates each test gave, see how three radiocarbon labs agreed or disagreed, change the temperature behind the X-ray date, compare theories of how the image formed, try your own odds for a burst of light, and filter popular claims by how well they hold up. Crimson and linen colours. Also a claim checker, evidence map or fact check.">
+<meta name="claude:search" content="An interactive explainer on the Shroud of Turin for skeptics. Explore a drawing of the cloth, compare the dates each test gave, see how three radiocarbon labs agreed or disagreed, change the temperature behind the X-ray date, compare theories of how the image formed, and filter popular claims by how well they hold up. Crimson and linen colours. Also a claim checker, evidence map or fact check.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Marcellus&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1b0c0f);--ink:light-dark(#24110f,#f6ece0);--soft:light-dark(#655250,#cbb7ac);--line:light-dark(#dccfc9,#4b2d31);--hot:light-dark(#8c1328,#f0c987);--band:light-dark(#f3e6c8,#2b1519);--red:#6d0f1f;--linen:#e6d3a7}
@@ -136,30 +136,14 @@ footer ul{margin-inline:auto;columns:2 380px;column-gap:48px}footer li{font-size
 <p><span>Two members of the 1978 team split over light. Chemist Ray Rogers said strong radiation would have damaged the fibres and the blood. Physicist John Jackson answered that far ultraviolet stops at the fibre's surface. Later laser tests showed that it can colour the surface alone.</span></p>
 </section>
 
-<section id="odds">
-<h2>What are the odds it was a burst of light?</h2>
-<div class="two"><div>
-<p>We found no study that measures this. A real percentage needs two facts nobody has: how often such a burst happens, and how well light beats every other explanation, including ones not thought of yet.</p>
-<p>You can still see what your own assumptions add up to. An image with no explanation does not raise the odds of light by itself. Only evidence that fits light better than the rivals does.</p>
-<p>Your view of God matters here. If you believe Jesus rose, a burst of light at his tomb may seem quite likely to you before you see the cloth. If you do not, it may seem close to impossible. No experiment can set that first slider for you.</p>
-</div><div>
-<label for="prior"><b>Chance you give light before looking at the image: <output id="priorout"></output></b></label>
-<input type="range" id="prior" min="0" max="6" step="1" value="4">
-<label for="fit"><b>Light fits the evidence better than everything else by: <output id="fitout"></output></b></label>
-<input type="range" id="fit" min="0" max="6" step="1" value="2">
-<p class="big" id="chance"></p><p id="chancetext" aria-live="polite"></p>
-</div></div>
-<p class="note"><span>The sliders open on an example, not on our estimate. The sum is Bayes' rule. It covers light as the cause of the image. It does not cover what made the light, or whose body it was.</span></p>
-</section>
-
-<section id="claimlist" class="band">
+<section id="claimlist">
 <h2>Popular claims, checked against the sources</h2>
 <p><span>These come from online discussions and a 96-minute Michael Knowles interview with Dr. Jeremiah Johnston. Some are stronger than skeptics expect. Some need to be dropped or fixed.</span></p>
 <div class="row" id="filters"></div>
 <div id="claims"></div>
 </section>
 
-<section id="sides">
+<section id="sides" class="band">
 <h2>The best case each way</h2>
 <div class="two"><div><h3>Reasons to take it seriously</h3><ul>
 <li>The 1978 research team found no paint, dye or stain that explains the image.</li>
@@ -179,7 +163,7 @@ footer ul{margin-inline:auto;columns:2 380px;column-gap:48px}footer li{font-size
 </ul></div></div>
 </section>
 
-<section id="settle" class="band">
+<section id="settle">
 <h2>What would settle the date</h2>
 <div class="two">
 <div><h3>Sample several places</h3><p>Both the 1988 strip and the 2022 X-ray thread came from the same corner area. Nobody has published an accepted date from the middle of the cloth. Charred threads and the old backing cloth, removed in 2002 and kept in Turin, could be dated first with no new cutting.</p></div>
@@ -189,7 +173,7 @@ footer ul{margin-inline:auto;columns:2 380px;column-gap:48px}footer li{font-size
 <p><span>Even a firm first-century date would show how old the linen is, not whose body it held. Whether it wrapped Jesus, and whether he rose, goes beyond what a lab can measure. A lab cannot rule it out either. That part is yours to weigh.</span></p>
 </section>
 
-<section id="contribute">
+<section id="contribute" class="band">
 <h2>Help keep this page current</h2>
 <p><span>Research on the Shroud continues. If you know a study we missed or see a mistake, send it in. Peer-reviewed papers and original documents are best, and evidence from every side is welcome. A free GitHub account is needed.</span></p>
 <ul>
@@ -310,14 +294,6 @@ $('theories').innerHTML=[
 ['Paint','Microscopist Walter McCrone reported pigment.','The 1978 team found no paint, dye or stain that explains the image.','Full-size shaded drawings by forensic artists, 1984. Their depth was less exact.',['sturp','jack84','wiki']],
 ['Two or more processes together','A simulated mix of contact and spreading gave a better face than either alone in 1984. Rogers also expected a mix.','Nobody has shown a mix that matches everything.','A simulated face, 1984.',['jack84','rogarn']]
 ].map(t=>`<article><h3>${t[0]}</h3><p><b>Strongest point</b>${t[1]}</p><p><b>Biggest problem${t[5]?' as a natural event':''}</b>${t[2]}</p><p><b>Best test so far</b>${t[3]}<br><small>${t[4].map(a).join(' · ')}</small></p>${faith(t[5])}</article>`).join('');
-
-/* odds: posterior = prior odds x fit */
-const PR=[1e6,1e5,1e4,1e3,100,10,2],FT=[1,3,10,30,100,1000,10000];
-const odds=()=>{const n=PR[$('prior').value],k=FT[$('fit').value],o=k/(n-1),p=o/(1+o)*100;
- $('priorout').textContent=`1 in ${n.toLocaleString('en')}`;$('fitout').textContent=k>1?`${k.toLocaleString('en')} times`:'not at all';
- $('chance').textContent=p<.01?'under 0.01%':p>99.9?'over 99.9%':`about ${+p.toPrecision(p<1?1:p>99?3:2)}%`;
- $('chancetext').textContent=k>1?`That is where a 1 in ${n.toLocaleString('en')} start ends up when light fits ${k.toLocaleString('en')} times better.`:'With no better fit, the evidence leaves your starting chance unchanged.'};
-$('prior').oninput=$('fit').oninput=odds;odds();
 
 /* claims */
 const V={h:'● Holds up',d:'◐ Disputed',u:'○ Unproven',f:'✕ Needs correcting'};
