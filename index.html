@@ -183,7 +183,7 @@ footer ul{margin-inline:auto;columns:2 380px;column-gap:48px}footer li{font-size
 </section>
 
 <footer><h2>Sources</h2><ul id="src"></ul>
-<p class="note"><span>Checked December 2026. Each entry says how much of it was read. The neutron paper and the 2019 raw-data paper could not be opened in full. The bas-relief study, the Oresme study and the odds calculation are covered through news reports.</span></p></footer>
+<p class="note"><span>Checked December 2026. Each entry says how much of it was read. The neutron paper, the 2011 image review and the bas-relief study were read as abstracts only. The Oresme study and the odds calculation are covered through news reports.</span></p></footer>
 
 <script>
 {
@@ -194,7 +194,7 @@ xray:['De Caro et al., Heritage, 2022: X-ray dating','https://www.mdpi.com/2571-
 mcavoy:['McAvoy, Int. Journal of Archaeology, 2021: neutron hypothesis','https://www.sciencepublishinggroup.com/article/10.11648/j.ija.20210902.11','abstract only; the full paper was blocked'],
 fanti:['Fanti, 2024: blood evidence','https://www.clinsurggroup.us/articles/AHCRR-9-144.php','full text; same paper as the ResearchGate link'],
 sturp:['1978 research team (STURP), summary of conclusions, 1981','https://www.shroud.com/78conclu.htm','full text'],
-casa:['Casabianca et al., 2019: raw radiocarbon data, as quoted by Wikipedia','https://en.wikipedia.org/wiki/Radiocarbon_dating_of_the_Shroud_of_Turin','quoted passages only; the full paper needs a login'],
+casa:['Casabianca et al., 2019: raw radiocarbon data','https://philarchive.org/archive/CASTRD-3','full text'],
 stats:['Di Lazzaro et al., Entropy, 2020: review of the radiocarbon statistics','https://www.mdpi.com/1099-4300/22/9/926','full text'],
 rogers:['Rogers, Thermochimica Acta, 2005: the sample corner and vanillin','https://www.shroud.it/ROGERS-3.PDF','full text'],
 jull:['Freer-Waters & Jull, Radiocarbon, 2010: leftover sample','https://doi.org/10.1017/S0033822200056277','full text'],
@@ -223,7 +223,9 @@ abo:['Blood types by country, Wikipedia','https://en.wikipedia.org/wiki/Blood_ty
 wiki:['Shroud of Turin, Wikipedia: history, blood, weave','https://en.wikipedia.org/wiki/Shroud_of_Turin','reference article'],
 fringe:['Fringe theories about the Shroud, Wikipedia: 2013 fibre dates','https://en.wikipedia.org/wiki/Fringe_theories_about_the_Shroud_of_Turin','reference article'],
 bpa:['Borrini & Garlaschelli, 2018: bloodstain patterns','https://researchonline.ljmu.ac.uk/id/eprint/8813/3/A%20BPA%20approach%20to%20the%20Shroud%20of%20Turin.pdf','full text'],
-relief:['Vatican News, 2026: rebuttal of the bas-relief study','https://www.vaticannews.va/en/church/news/2026-02/shroud-turin-medieval-bas-relief-hypothesis-challenged.print.html','full article; the study itself was not read'],
+fanti11:['Fanti, 2011: review of the image theories','https://library.imaging.org/jist/articles/55/6/art00010','abstract only; the full paper needs a login'],
+moraes:['Moraes, Archaeometry, 2025: shallow relief computer model','https://onlinelibrary.wiley.com/doi/10.1111/arcm.70030','abstract only; the full paper is behind a paywall'],
+relief:['Vatican News, 2026: rebuttal of the bas-relief study','https://www.vaticannews.va/en/church/news/2026-02/shroud-turin-medieval-bas-relief-hypothesis-challenged.print.html','full article; of the study itself, only the abstract was read'],
 ores:['IFLScience, 2025: Oresme document','https://www.iflscience.com/670-year-old-manuscript-on-unexplained-phenomena-is-bad-news-for-believers-in-the-shroud-of-turin-80645','full article; the study itself was not read'],
 video:['Michael Knowles with Dr. Jeremiah Johnston','https://www.youtube.com/watch?v=OElbxDPsqpw','full automatic captions']};
 const a=k=>k.startsWith('@')?`<a href="${yt(k.slice(1).split('|')[0])}">Video at ${k.split('|')[1]}</a>`:`<a href="${L[k][1]}">${L[k][0]}</a>`;
@@ -308,10 +310,10 @@ const Q=[
 ['f','X-rays on threads from all over date it to AD 33','The study used one thread, about 0.5 by 1 mm. It reports about 20 centuries, give or take 80 years, and only with an assumed temperature and humidity. It cannot pick out AD 33.',['xray','@1099|18:19']],
 ['u','Radiation made the carbon date look too young','One paper argues that neutrons could shift the date and explain the uneven glow under UV light. It is a hypothesis with a test attached, not a new date.',['mcavoy']],
 ['h','The image sits only on the outermost fibres','Supported. The thinnest colouring is under a micrometre deep. That is hard to do with liquid paint, which soaks in.',['sci','laser']],
-['h','The image holds 3D information','Supported. The 1978 team confirmed it with an image analyser. It does not prove a body made the image, since a shallow carving has also been proposed.',['sturp','relief']],
+['h','The image holds 3D information','Supported. The 1978 team confirmed it with an image analyser. It does not prove a body made the image, since a shallow carving has also been proposed.',['sturp','moraes','relief']],
 ['d','Science cannot replicate the image','No one has matched every feature to general agreement. Luigi Garlaschelli says his life-size copy shows most of them, though he touched up the fingers by brush and says the method needs work. Thibault Heimburger, a doctor who studies the Shroud, called it the best copy so far. He says its shading and fine detail still fall short.',['sturp','garl','heim']],
-['h','No known process explains the whole image','Supported. A 1984 study tested contact, vapour, radiation, electric fields and carvings. Each matched some features and none matched all. Supporters of the light theory said the same in 2024.',['jack84','decaro24']],
-['f','Scientists agree a burst of light made it','They do not. Giulio Fanti and Thomas McAvoy favour some kind of radiation, and McAvoy still calls the cause unknown. Ray Rogers of the 1978 team rejected strong radiation and argued for ordinary chemistry.',['corona','mcavoy25','rogarn']],
+['h','No known process explains the whole image','Supported. A 1984 study tested contact, vapour, radiation, electric fields and carvings. Each matched some features and none matched all. Supporters of the light theory said the same in 2011 and 2024.',['jack84','fanti11','decaro24']],
+['f','Scientists agree a burst of light made it','They do not. Giulio Fanti and Thomas McAvoy favour some kind of radiation, and McAvoy still calls the cause unknown. Ray Rogers of the 1978 team rejected strong radiation and argued for ordinary chemistry.',['corona','fanti11','mcavoy25','rogarn']],
 ['f','A brilliant light is the only explanation left','Light is a serious candidate. Italian laser tests matched the shallow fibre colour on small pieces of linen. They did not make a body image, and the authors say the result cannot settle it. Body chemistry and a heated or rubbed carving each match other features.',['laser','maill','jack84','garl']],
 ['f','It took 34 thousand trillion watts','The figure reported from the Italian lab was 34 trillion watts, a thousand times less. It estimates the laser power needed for the whole cloth. It is not a measurement of any event. An earlier paper by the same team, using longer pulses, put it at 270 billion. The video also gives 6.4 gigawatts, millions of times below its own first figure.',['watts','natgeo','laser1','@568|9:28','@3841|1:04:01']],
 ['u','A faint backbone shows the light came from inside','None of the studies checked for this page support it. Treat it as an interpretation unless someone can point to a measurement.',[]],
