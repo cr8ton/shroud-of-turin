@@ -191,19 +191,23 @@ footer ul{padding-left:1.1em;columns:2 380px;column-gap:48px}footer li{font-size
 
 /* photo with a moving line between original and negative */
 .scroll{overflow-x:auto}
-#cloth{--x:42%;position:relative;min-width:900px;overflow:hidden;cursor:ew-resize}
-#cloth img{display:block;width:100%;height:auto}
-#cloth #negative{position:absolute;inset:0;height:100%;clip-path:inset(0 0 0 var(--x))}
+#cloth{min-width:900px}
+.split{--x:50%;position:relative;overflow:hidden;cursor:ew-resize}
+.split img{display:block;width:100%;height:auto}
+.split .negative{position:absolute;inset:0;height:100%;clip-path:inset(0 0 0 var(--x))}
 #pins{position:absolute;inset:0;width:100%;height:100%}
-#split{position:absolute;inset:0;pointer-events:none;transform:translateX(var(--x))}
-#split i{position:absolute;top:0;bottom:0;left:-1px;width:2px;background:var(--hot);box-shadow:0 0 0 1px rgba(13,7,4,.6)}
-#split span{position:absolute;bottom:8px;left:0;transform:translateX(-50%);display:flex;gap:12px}
-#split b{font-size:12px;line-height:1;padding:5px 8px;border-radius:3px;background:rgba(13,7,4,.88);color:var(--hot);width:72px;text-align:center}
-label[for=splitat]{display:flex;align-items:center;gap:14px;padding:4px 6px 0;font-size:14px;font-weight:600;white-space:nowrap}
+.line{position:absolute;inset:0;pointer-events:none;transform:translateX(var(--x))}
+.line i{position:absolute;top:0;bottom:0;left:-1px;width:2px;background:var(--hot);box-shadow:0 0 0 1px rgba(13,7,4,.6)}
+.line span{position:absolute;bottom:8px;left:0;transform:translateX(-50%);display:flex;gap:12px}
+.line b{font-size:12px;line-height:1;padding:5px 8px;border-radius:3px;background:rgba(13,7,4,.88);color:var(--hot);width:72px;text-align:center}
+.line:focus-visible{outline:none}.line:focus-visible i{left:-3px;width:6px}.line:focus-visible b{outline:2px solid var(--hot)}
+#face{touch-action:pan-y}
+.closeup{display:grid;grid-template-columns:minmax(0,1.25fr) 1fr;gap:24px 44px;align-items:center;margin:36px 0 40px}
+@media(max-width:820px){.closeup{grid-template-columns:1fr}}
 .pin{cursor:pointer}.pin circle{fill:var(--red);stroke:#fff;stroke-width:3}.pin path{stroke:#fff;stroke-width:3;fill:none;filter:drop-shadow(0 0 2px #000)}.pin text{fill:#fff;font:700 22px Figtree,sans-serif;text-anchor:middle}.pin.on circle{fill:#fff;stroke:var(--red)}.pin.on text{fill:var(--red)}
 #spot{min-height:8.5em}#spot p{font-size:18px}
 /* these shapes are clipped, so the focus ring has to sit inside them */
-#clothbox:focus-visible,nav.plates a:focus-visible,.btn:focus-visible{outline-offset:-5px}
+nav.plates a:focus-visible,.btn:focus-visible{outline-offset:-5px}
 
 /* theories and claims */
 #claims{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:0 44px}
@@ -244,17 +248,27 @@ label[for=splitat]{display:flex;align-items:center;gap:14px;padding:4px 6px 0;fo
 <h2>Pick a spot on the cloth to see what was found there</h2>
 <p>Move your mouse over the photo, or tap it, to move the line. The left side shows the original 1931 photograph. The right side shows it as a negative.</p>
 <figure class="cloth" style="margin-top:18px">
-<div class="scroll" id="clothbox" tabindex="0" role="region" aria-label="Photograph of the Shroud, scrolls sideways on small screens">
-<div id="cloth">
+<div class="scroll" id="clothbox">
+<div id="cloth" class="split">
 <img src="shroud-1931.webp" width="1800" height="457" alt="Full-length 1931 photograph of the Shroud of Turin. The faint front image is on the left and the back image on the right, meeting at the head. Two scorched lines with triangular patches run the length of the cloth.">
-<img id="negative" src="shroud-1931-negative.webp" width="1800" height="457" alt="The same photograph as a negative. The face and body appear light against a dark cloth.">
+<img class="negative" src="shroud-1931-negative.webp" width="1800" height="457" alt="The same photograph as a negative. The face and body appear light against a dark cloth.">
 <svg viewBox="0 0 1800 457" aria-hidden="true" id="pins"></svg>
-<div id="split" aria-hidden="true"><i></i><span><b>Original</b><b>Negative</b></span></div>
+<div class="line" role="slider" tabindex="0" aria-label="Line between the original and the negative, full cloth" aria-valuemin="0" aria-valuemax="100"><i></i><span><b>Original</b><b>Negative</b></span></div>
 </div></div>
-<label for="splitat">Move the line <input type="range" id="splitat" min="0" max="100" step="0.5" value="42"></label>
 <figcaption>Photograph: Giuseppe Enrie, 1931, via <a href="https://commons.wikimedia.org/wiki/File:Shroudofturin_rotated.jpg">Wikimedia Commons</a>, where it is listed as public domain. Edges trimmed. The negative was made from it for this page, and is not flipped left to right as a film negative would be. Marker positions are approximate. The photo shows the patches sewn on after the 1532 fire, which were removed in 2002. The real cloth is about 4.4 by 1.1 metres.</figcaption></figure>
 <div class="row" id="spots"></div>
 <div id="spot" aria-live="polite"></div>
+<div class="closeup">
+<figure class="cloth"><div id="face" class="split">
+<img src="face-1931.webp" width="1120" height="1440" loading="lazy" alt="Close-up of the face on the Shroud as it looks on the cloth: faint brown shading on pale linen, with darker blood marks on the forehead and hair.">
+<img class="negative" src="face-1931-negative.webp" width="1120" height="1440" loading="lazy" alt="The same close-up as a negative. A bearded face with closed eyes and long hair appears light against black.">
+<div class="line" role="slider" tabindex="0" aria-label="Line between the original and the negative, face" aria-valuemin="0" aria-valuemax="100"><i></i><span><b>Original</b><b>Negative</b></span></div>
+</div></figure>
+<div><h2>The face, close up</h2>
+<p>On the cloth the face is faint and hard to read. As a negative it looks far more like a portrait. Move the line across it and compare.</p>
+<p>The sharp lines above the forehead and below the beard are creases in the linen. The small dark marks on the forehead and hair are stains, and they turn pale in the negative.</p>
+<p class="note">Photograph: Giuseppe Enrie, 1931, via <a href="https://commons.wikimedia.org/wiki/File:Grabtuch_Enrie_HiRes.jpg">Wikimedia Commons</a>, where it is listed as public domain. The source is Enrie's negative. For this page it was cropped, brightened and flipped to match the cloth. The original side was made by reversing its tones and adding a sepia colour.</p></div>
+</div>
 <div class="stats">
 <div class="stat"><b>AD 1260–1390</b><span>Where three labs dated the linen in 1988</span></div>
 <div class="stat"><b>About 2,000 years</b><span>Age one 2022 X-ray study gave a single thread, using an assumed temperature</span></div>
@@ -424,19 +438,23 @@ const S=[
 ['Burns',1535,150,1610,205,'Fire damage from 1532','Heat and molten silver burned through the folded cloth, leaving pairs of holes that were later patched. The 1988 sample was taken away from these visible patches.']];
 $('pins').innerHTML=S.map((s,i)=>`<g class="pin" data-i="${i}"><path d="M${s[3]} ${s[4]}L${s[1]} ${s[2]}"/><circle cx="${s[3]}" cy="${s[4]}" r="20"/><text x="${s[3]}" y="${s[4]+8}">${i+1}</text></g>`).join('');
 $('spots').innerHTML=S.map((s,i)=>`<button data-i="${i}" id="spot-${i}">${i+1}. ${s[0]}</button>`).join('');
-const cloth=$('cloth'),box=$('clothbox');
-const split=x=>{x=Math.min(100,Math.max(0,x));cloth.style.setProperty('--x',x+'%');$('splitat').value=x};
-const splitAt=e=>{const r=cloth.getBoundingClientRect();split((e.clientX-r.left)/r.width*100)};
-cloth.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')splitAt(e)});
+const box=$('clothbox');
+/* line between original and negative: mouse, tap or arrow keys */
+const splitter=(el,start,touch,moved)=>{const bar=el.querySelector('.line');let at;
+ const set=x=>{at=Math.min(100,Math.max(0,x));el.style.setProperty('--x',at+'%');bar.setAttribute('aria-valuenow',Math.round(at))};
+ const to=e=>{const r=el.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)};
+ el.addEventListener('pointermove',e=>{if(touch||e.pointerType==='mouse')to(e)});
+ el.addEventListener('click',e=>{if(!e.target.closest('[data-i]'))to(e)});
+ bar.addEventListener('keydown',e=>{const d={ArrowLeft:-2,ArrowDown:-2,ArrowRight:2,ArrowUp:2,Home:-100,End:100}[e.key];if(d){e.preventDefault();set(at+d);if(moved)moved(at/100)}});
+ set(start);return set};
 const pick=i=>{const s=S[i];$('spot').innerHTML=`<h3>${s[5]}</h3><p>${s[6]}</p>`;
  document.querySelectorAll('#spots [data-i]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
  document.querySelectorAll('.pin').forEach(p=>p.classList.toggle('on',p.dataset.i==i))};
 const centre=x=>box.scrollTo({left:x*box.scrollWidth-box.clientWidth/2});
-/* a tap moves the line, unless it lands on a pin */
-cloth.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(t)pick(+t.dataset.i);else splitAt(e)});
+const split=splitter($('cloth'),42,false,centre);splitter($('face'),50,true);
+$('pins').addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(t)pick(+t.dataset.i)});
 $('spots').addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(!t)return;const x=S[t.dataset.i][1]/1800;pick(+t.dataset.i);split(x*100);centre(x)});
-$('splitat').oninput=e=>{split(+e.target.value);centre(e.target.value/100)};
-pick(1);split(42);centre(.42);
+pick(1);centre(.42);
 
 /* dates */
 const lo=-1000,hi=2000,X=y=>(y-lo)/(hi-lo)*100;
