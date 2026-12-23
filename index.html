@@ -189,6 +189,8 @@ ul.links li::before{content:"◆";position:absolute;left:2px;top:13px;font-size:
 footer.panel{margin-bottom:clamp(28px,6vh,56px)}
 footer ul{padding-left:1.1em;columns:2 380px;column-gap:48px}footer li{font-size:15px;margin:.55em 0;break-inside:avoid}
 
+#photobox img{display:block;width:100%;min-width:700px;height:auto}
+
 /* interactive cloth drawing */
 .scroll{overflow-x:auto}
 #cloth{display:block;width:100%;min-width:700px;height:auto}
@@ -196,7 +198,7 @@ footer ul{padding-left:1.1em;columns:2 380px;column-gap:48px}footer li{font-size
 .pin{cursor:pointer}.pin circle{fill:var(--red);stroke:#fff;stroke-width:2}.pin text{fill:#fff;font:700 12px Figtree,sans-serif;text-anchor:middle}.pin.on circle{fill:#fff;stroke:var(--red)}.pin.on text{fill:var(--red)}
 #spot{min-height:8.5em}#spot p{font-size:18px}
 /* these shapes are clipped, so the focus ring has to sit inside them */
-#clothbox:focus-visible,nav.plates a:focus-visible,.btn:focus-visible{outline-offset:-5px}
+#photobox:focus-visible,#clothbox:focus-visible,nav.plates a:focus-visible,.btn:focus-visible{outline-offset:-5px}
 
 /* theories and claims */
 #claims{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:0 44px}
@@ -234,7 +236,11 @@ footer ul{padding-left:1.1em;columns:2 380px;column-gap:48px}footer li{font-size
 
 <section class="panel" id="clothpanel">
 <p class="eyebrow">The cloth itself</p>
-<h2>Pick a spot on the cloth to see what was found there</h2>
+<h2>See the real cloth, front and back</h2>
+<figure class="cloth" style="margin-top:22px">
+<div class="scroll" id="photobox" tabindex="0" role="region" aria-label="Photograph of the Shroud, scrolls sideways on small screens"><img src="shroud-1931.webp" width="1800" height="457" loading="lazy" alt="Full-length 1931 photograph of the Shroud of Turin. The faint front image is on the left and the back image on the right, meeting at the head. Two scorched lines with triangular patches run the length of the cloth."></div>
+<figcaption>Photograph: Giuseppe Enrie, 1931, via <a href="https://commons.wikimedia.org/wiki/File:Shroudofturin_rotated.jpg">Wikimedia Commons</a>, where it is listed as public domain. Edges trimmed. It shows the patches sewn on after the 1532 fire, which were removed in 2002.</figcaption></figure>
+<h2 style="margin-top:40px">Pick a spot on the cloth to see what was found there</h2>
 <figure class="cloth" style="margin-top:22px">
 <div class="scroll" id="clothbox" tabindex="0" role="region" aria-label="Drawing of the Shroud, scrolls sideways on small screens">
 <svg id="cloth" viewBox="0 0 880 220" role="img" aria-label="Drawing of the Shroud: front and back images of a man lie head to head on a long linen cloth">
