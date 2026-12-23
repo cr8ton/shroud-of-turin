@@ -55,6 +55,9 @@ small,.note{font-size:14px;color:var(--soft)}
   filter:blur(.4px);box-shadow:0 0 26px 9px rgba(255,170,75,.42);
   animation:sway 2.9s infinite ease-in-out}
 @keyframes sway{0%,100%{transform:none}22%{transform:skewX(3deg) scaleY(1.07)}41%{transform:skewX(-2deg) scaleY(.94)}63%{transform:skewX(-4deg) scaleY(1.04)}82%{transform:skewX(2deg) scaleY(.97)}}
+/* past the opening, swap the candles for a soft glow so the same ledge does not repeat */
+.tomb::after{content:"";position:absolute;inset:0;background:#0d0704 url(tomb-glow.webp) center/cover;opacity:0;transition:opacity 1.2s}
+.tomb.deep::after{opacity:1}
 .still .glow,.still .flame{animation-play-state:paused}
 @media(max-aspect-ratio:1/1){.scene{transform:translate(-37%,-50%)}}
 
@@ -64,7 +67,8 @@ small,.note{font-size:14px;color:var(--soft)}
   padding:clamp(36px,7vh,72px) 20px clamp(28px,6vh,56px);
   background:linear-gradient(rgba(10,5,2,.80),rgba(10,5,2,.32) 30%,transparent 44% 58%,rgba(10,5,2,.80) 82% 90%,transparent)}
 .stage .eyebrow{margin-inline:auto;text-shadow:0 1px 10px #000}
-.stage h1{max-width:20ch;text-shadow:0 2px 18px #000,0 -1px 0 rgba(246,234,216,.14)}
+.stage h1{max-width:20ch;text-wrap:balance;text-shadow:0 2px 18px #000,0 -1px 0 rgba(246,234,216,.14)}
+@media(max-width:359px){.stage h1{font-size:34px}}
 .stage .sub{font-size:19px;max-width:58ch;margin:0 auto 16px;text-shadow:0 1px 10px #000}
 .stage .tested{color:var(--hot)}
 
@@ -202,8 +206,8 @@ footer ul{padding-left:1.1em;columns:2 380px;column-gap:48px}footer li{font-size
 .line b{font-size:12px;line-height:1;padding:5px 8px;border-radius:3px;background:rgba(13,7,4,.88);color:var(--hot);width:72px;text-align:center}
 .line:focus-visible{outline:none}.line:focus-visible i{left:-3px;width:6px}.line:focus-visible b{outline:2px solid var(--hot)}
 #face{touch-action:pan-y}
-.closeup{display:grid;grid-template-columns:minmax(0,1.25fr) 1fr;gap:24px 44px;align-items:center;margin:36px 0 40px}
-@media(max-width:820px){.closeup{grid-template-columns:1fr}}
+.closeup{--face:max(240px,(100svh - 110px)*.778);display:grid;grid-template-columns:min(55%,var(--face)) 1fr;gap:24px 44px;align-items:center;margin:36px 0 40px}
+@media(max-width:820px){.closeup{--face:max(240px,(100svh - 320px)*.778);grid-template-columns:1fr}.closeup figure{width:min(100%,var(--face));margin-inline:auto}}
 .pin{cursor:pointer}.pin circle{fill:var(--red);stroke:#fff;stroke-width:3}.pin path{stroke:#fff;stroke-width:3;fill:none;filter:drop-shadow(0 0 2px #000)}.pin text{fill:#fff;font:700 22px Figtree,sans-serif;text-anchor:middle}.pin.on circle{fill:#fff;stroke:var(--red)}.pin.on text{fill:var(--red)}
 #spot{min-height:8.5em}#spot p{font-size:18px}
 /* these shapes are clipped, so the focus ring has to sit inside them */
@@ -220,7 +224,7 @@ nav.plates a:focus-visible,.btn:focus-visible{outline-offset:-5px}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .glow,.flame{animation:none!important}
-  *{transition:none!important}
+  *,::after{transition:none!important}
 }
 @media (max-width:820px){
   body{font-size:16.5px}
@@ -303,7 +307,7 @@ nav.plates a:focus-visible,.btn:focus-visible{outline-offset:-5px}
 <h2>The X-ray date depends on the cloth's unknown past temperature</h2>
 <div class="two"><div>
 <p>In 2022 an Italian team measured how far one thread's cellulose had broken down. It matched linen from the siege of Masada, AD 55 to 74. Turning wear into years means assuming how warm the cloth was before its recorded history in Europe.</p>
-<p>The authors needed about 22.5 °C and 55% humidity for 13 centuries. Try other values.</p>
+<p>The authors needed about 22.5 °C and 55% humidity for 13 centuries. Try other temperatures.</p>
 </div><div>
 <label for="temp"><b>Average temperature before the 1300s: <output id="tempout"></output></b></label>
 <input type="range" id="temp" min="19" max="28" step="0.5" value="22.5">
@@ -441,11 +445,17 @@ const S=[
 $('pins').innerHTML=S.map((s,i)=>`<g class="pin" data-i="${i}"><path d="M${s[3]} ${s[4]}L${s[1]} ${s[2]}"/><circle cx="${s[3]}" cy="${s[4]}" r="20"/><text x="${s[3]}" y="${s[4]+8}">${i+1}</text></g>`).join('');
 $('spots').innerHTML=S.map((s,i)=>`<button data-i="${i}" id="spot-${i}">${i+1}. ${s[0]}</button>`).join('');
 const box=$('clothbox');
+/* scrolling under a still mouse also fires pointermove, so only a real move counts */
+let mouseX,mouseY,mouseMoved=false,lastScroll=-1e3;
+const SCROLL_SETTLE_MS=150;
+document.addEventListener('scroll',()=>{lastScroll=performance.now()},{capture:true,passive:true});
+document.addEventListener('pointermove',e=>{mouseMoved=mouseX!==undefined&&(e.screenX!==mouseX||e.screenY!==mouseY)&&performance.now()-lastScroll>SCROLL_SETTLE_MS;
+ mouseX=e.screenX;mouseY=e.screenY},true);
 /* line between original and negative: mouse, tap or arrow keys */
 const splitter=(el,start,touch,moved)=>{const bar=el.querySelector('.line');let at;
  const set=x=>{at=Math.min(100,Math.max(0,x));el.style.setProperty('--x',at+'%');bar.setAttribute('aria-valuenow',Math.round(at))};
  const to=e=>{const r=el.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)};
- el.addEventListener('pointermove',e=>{if(touch||e.pointerType==='mouse')to(e)});
+ el.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'?mouseMoved:touch)to(e)});
  el.addEventListener('click',e=>{if(!e.target.closest('[data-i]'))to(e)});
  bar.addEventListener('keydown',e=>{const d={ArrowLeft:-2,ArrowDown:-2,ArrowRight:2,ArrowUp:2,Home:-100,End:100}[e.key];if(d){e.preventDefault();set(at+d);if(moved)moved(at/100)}});
  set(start);return set};
@@ -491,6 +501,8 @@ $('temp').oninput=heat;heat();
 
 const faith=t=>t?`<p class="faith"><b>If it was the resurrection</b>${t}</p>`:'';
 $('still').onclick=e=>{e.target.textContent=$('tomb').classList.toggle('still')?'Start the flicker':'Stop the flicker'};
+const ends=[document.querySelector('.stage'),document.querySelector('footer')],seen=new Set();
+const io=new IntersectionObserver(es=>{es.forEach(e=>seen[e.isIntersecting?'add':'delete'](e.target));$('tomb').classList.toggle('deep',!seen.size)},{rootMargin:'-25% 0px -10% 0px'});ends.forEach(e=>io.observe(e));
 /* image theories */
 $('theories').innerHTML=[
 ['Ultraviolet light or other energy','Far-ultraviolet laser pulses coloured only the thin outer skin of linen fibres, with coloured fibres beside plain ones. Light also works without touching.','No known natural event makes such pulses. Even supporters say a dead body cannot. In 1984 a glowing plaster face gave either one flat tone or a blurred relief.','Small pieces of linen. No body image.',['laser','jack84','decaro24'],'The missing natural source is not a problem here. A dead body cannot give off this light, but the claim is that Jesus did not stay dead. An act of God would not be limited to what a lab, a laser or a plaster face can do. This is a matter of faith, and the tests neither prove it nor rule it out.'],
