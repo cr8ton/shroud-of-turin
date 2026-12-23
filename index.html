@@ -58,7 +58,8 @@ input[type=range]{width:100%;height:44px;accent-color:var(--hot)}
 #claims p{font-size:16px}#claims .v{font-weight:700;color:var(--hot);font-size:15px;margin:0 0 4px}
 #theories article{border-top:1px solid var(--line);padding:20px 0;display:grid;gap:10px 32px}
 #theories p{margin:0;font-size:16px}#theories b{display:block;font-size:14px;color:var(--hot)}
-@media(min-width:860px){#theories article{grid-template-columns:1fr 1.7fr 1.7fr 1.2fr}}
+#theories .faith,#claims .faith{border-left:3px solid var(--hot);padding-left:12px}.faith b{display:block;font-size:14px;color:var(--hot)}
+@media(min-width:860px){#theories .faith{grid-column:2/-1}#theories article{grid-template-columns:1fr 1.7fr 1.7fr 1.2fr}}
 ul{padding-left:1.1em;margin:.8em 0}li{margin:.55em 0;max-width:66ch}
 footer{background:var(--red);color:#fff;--hot:var(--linen);--soft:#ecd3cc}
 footer ul{margin-inline:auto;columns:2 380px;column-gap:48px}footer li{font-size:15px;break-inside:avoid}
@@ -128,6 +129,9 @@ footer ul{margin-inline:auto;columns:2 380px;column-gap:48px}footer li{font-size
 <section id="image" class="band">
 <h2>Light is one of several theories for the image, and none is proven</h2>
 <p><span>Each theory explains some features of the image and fails on others. Ultraviolet light is the closest lab match for the colour of single fibres. It has not made a body image, and nobody has found a source for it.</span></p>
+<div class="two"><div><h3>If you allow for a miracle</h3><p>Many Christians believe the light came from the resurrection of Jesus. On that view, having no natural source is not a problem. It is what you would expect. Science looks for natural causes, so finding none does not rule out a supernatural one.</p></div>
+<div><h3>If you look only for natural causes</h3><p>Skeptics answer that unexplained does not mean miraculous. A miracle could fit almost any result, so no lab test can confirm it or rule it out. A natural cause may still be found.</p></div></div>
+<p><span>Both views are open to you. Look for the marked notes on this page, which show where the resurrection view changes the picture.</span></p>
 <div id="theories"></div>
 <p><span>Two members of the 1978 team split over light. Chemist Ray Rogers said strong radiation would have damaged the fibres and the blood. Physicist John Jackson answered that far ultraviolet stops at the fibre's surface. Later laser tests showed that it can colour the surface alone.</span></p>
 </section>
@@ -137,6 +141,7 @@ footer ul{margin-inline:auto;columns:2 380px;column-gap:48px}footer li{font-size
 <div class="two"><div>
 <p>We found no study that measures this. A real percentage needs two facts nobody has: how often such a burst happens, and how well light beats every other explanation, including ones not thought of yet.</p>
 <p>You can still see what your own assumptions add up to. An image with no explanation does not raise the odds of light by itself. Only evidence that fits light better than the rivals does.</p>
+<p>Your view of God matters here. If you believe Jesus rose, a burst of light at his tomb may seem quite likely to you before you see the cloth. If you do not, it may seem close to impossible. No experiment can set that first slider for you.</p>
 </div><div>
 <label for="prior"><b>Chance you give light before looking at the image: <output id="priorout"></output></b></label>
 <input type="range" id="prior" min="0" max="6" step="1" value="4">
@@ -163,11 +168,13 @@ footer ul{margin-inline:auto;columns:2 380px;column-gap:48px}footer li{font-size
 <li>The 1988 Shroud results scatter more than the labs' stated errors predict.</li>
 <li>One X-ray study found ageing that matches first-century linen.</li>
 <li>The closest lab match for the fibre colour took ultraviolet pulses that, the lab says, no known natural event produces.</li>
+<li>For those who believe Jesus rose, an image with no natural explanation is what a miracle might leave behind.</li>
 </ul></div><div><h3>Reasons to doubt it</h3><ul>
 <li>Three labs dated the linen to AD 1260 to 1390. No later test has overturned that result.</li>
 <li>The clear historical record starts in Lirey, France, around 1355, inside that range.</li>
 <li>Nicole Oresme called it a fake, probably around 1370. A bishop of Troyes called it painted in 1389.</li>
 <li>A 2018 forensic test could not find one body position that produced all the blood flows. Critics dispute the method.</li>
+<li>An image nobody can explain yet may still have a natural cause.</li>
 <li>A 2025 computer model fits a shallow carved relief better than a body. A 2026 rebuttal in the same journal disputes that too.</li>
 </ul></div></div>
 </section>
@@ -179,7 +186,7 @@ footer ul{margin-inline:auto;columns:2 380px;column-gap:48px}footer li{font-size
 <div><h3>Test blind</h3><p>Labs should not know which thread is the Shroud. The X-ray authors ask for this themselves.</p></div>
 <div><h3>Look for chlorine-36</h3><p>If a burst of neutrons skewed the carbon date, it should have left this isotope behind. That makes the idea testable.</p></div>
 </div>
-<p><span>Even a firm first-century date would show how old the linen is, not whose body it held. Whether it wrapped Jesus, and whether he rose, goes beyond what a lab can measure.</span></p>
+<p><span>Even a firm first-century date would show how old the linen is, not whose body it held. Whether it wrapped Jesus, and whether he rose, goes beyond what a lab can measure. A lab cannot rule it out either. That part is yours to weigh.</span></p>
 </section>
 
 <section id="contribute">
@@ -293,15 +300,16 @@ const heat=()=>{const t=+$('temp').value,n=early(t),y=Math.round((2022-(7+n)*100
  $('yeartext').textContent=`That takes ${n.toFixed(1)} centuries of ageing before the 1300s. `+(t<22?'Cooler storage makes the same wear look much older.':t>23?'Warmer storage makes the same wear look younger. Even the top of this range does not reach the 1200s.':'This is close to what the authors assumed.')};
 $('temp').oninput=heat;heat();
 
+const faith=t=>t?`<p class="faith"><b>If it was the resurrection</b>${t}</p>`:'';
 /* image theories */
 $('theories').innerHTML=[
-['Ultraviolet light or other energy','Far-ultraviolet laser pulses coloured only the thin outer skin of linen fibres, with coloured fibres beside plain ones. Light also works without touching.','No known natural event makes such pulses. Even supporters say a dead body cannot. In 1984 a glowing plaster face gave either one flat tone or a blurred relief.','Small pieces of linen. No body image.',['laser','jack84','decaro24']],
+['Ultraviolet light or other energy','Far-ultraviolet laser pulses coloured only the thin outer skin of linen fibres, with coloured fibres beside plain ones. Light also works without touching.','No known natural event makes such pulses. Even supporters say a dead body cannot. In 1984 a glowing plaster face gave either one flat tone or a blurred relief.','Small pieces of linen. No body image.',['laser','jack84','decaro24'],'The missing natural source is not a problem here. A dead body cannot give off this light, but the claim is that Jesus did not stay dead. An act of God would not be limited to what a lab, a laser or a plaster face can do. This is a matter of faith, and the tests neither prove it nor rule it out.'],
 ['Gases from a body reacting with the cloth','Ammonia turned natural residues on traditionally made linen golden. Only the fibre surfaces changed, and no great heat was needed.','Gases spread out, so a 1984 test lost the fine detail of the face. Critics add that the cloth shows no signs of decay.','Small spots on linen. No body image.',['maill','jack84','decaro24']],
 ['A shallow carving, heated or rubbed','The 1984 team said a hot carving could give the depth effect, the sharp detail and similar chemistry. A rubbed carving helped make a life-size copy.','Heat soaks through to the back of the cloth. A critic says the rubbed copy misses the soft shading and thread-level colour.','A life-size copy with a face and body, 2010.',['jack84','garl','heim']],
 ['Direct contact with a body','Touching gives sharp detail.','It gives colour or no colour, with little in between. The image also appears where the cloth probably did not touch.','A plaster face, 1984.',['jack84','decaro24']],
 ['Paint','Microscopist Walter McCrone reported pigment.','The 1978 team found no paint, dye or stain that explains the image.','Full-size shaded drawings by forensic artists, 1984. Their depth was less exact.',['sturp','jack84','wiki']],
 ['Two or more processes together','A simulated mix of contact and spreading gave a better face than either alone in 1984. Rogers also expected a mix.','Nobody has shown a mix that matches everything.','A simulated face, 1984.',['jack84','rogarn']]
-].map(t=>`<article><h3>${t[0]}</h3><p><b>Strongest point</b>${t[1]}</p><p><b>Biggest problem</b>${t[2]}</p><p><b>Best test so far</b>${t[3]}<br><small>${t[4].map(a).join(' · ')}</small></p></article>`).join('');
+].map(t=>`<article><h3>${t[0]}</h3><p><b>Strongest point</b>${t[1]}</p><p><b>Biggest problem${t[5]?' as a natural event':''}</b>${t[2]}</p><p><b>Best test so far</b>${t[3]}<br><small>${t[4].map(a).join(' · ')}</small></p>${faith(t[5])}</article>`).join('');
 
 /* odds: posterior = prior odds x fit */
 const PR=[1e6,1e5,1e4,1e3,100,10,2],FT=[1,3,10,30,100,1000,10000];
@@ -319,15 +327,15 @@ const Q=[
 ['h','The 1988 results were averaged even though they differed','True. The raw data only came out in 2017. A 2020 review found that ages shift by about 50 years per centimetre along the strip, so one average is not sound. Its authors say this does not show whether the cloth is medieval. All three labs still landed in the Middle Ages.',['nature','stats','casa']],
 ['f','Samples from the middle test 2,000 years old','We found no accepted study that dates threads from the middle. The 2022 X-ray sample came from the same corner area as the 1988 strip.',['xray']],
 ['f','X-rays on threads from all over date it to AD 33','The study used one thread, about 0.5 by 1 mm. It reports about 20 centuries, give or take 80 years, and only with an assumed temperature and humidity. It cannot pick out AD 33.',['xray','@1099|18:19']],
-['u','Radiation made the carbon date look too young','One paper argues that neutrons could shift the date and explain the uneven glow under UV light. It is a hypothesis with a test attached, not a new date.',['mcavoy']],
+['u','Radiation made the carbon date look too young','One paper argues that neutrons could shift the date and explain the uneven glow under UV light. It is a hypothesis with a test attached, not a new date.',['mcavoy'],'A burst of energy at the resurrection could have changed the cloth itself, carbon included. The medieval date would then be a trace of the event and not its true age. Neutrons should also leave chlorine-36, so this part can be checked.'],
 ['h','The image sits only on the outermost fibres','Supported. The thinnest colouring is under a micrometre deep. That is hard to do with liquid paint, which soaks in.',['sci','laser']],
 ['h','The image holds 3D information','Supported. The 1978 team confirmed it with an image analyser. It does not prove a body made the image, since a shallow carving has also been proposed.',['sturp','moraes','relief']],
-['d','Science cannot replicate the image','No one has matched every feature to general agreement. Luigi Garlaschelli says his life-size copy shows most of them, though he touched up the fingers by brush and says the method needs work. Thibault Heimburger, a doctor who studies the Shroud, called it the best copy so far. He says its shading and fine detail still fall short.',['sturp','garl','heim']],
-['h','No known process explains the whole image','Supported. A 1984 study tested contact, vapour, radiation, electric fields and carvings. Each matched some features and none matched all. Supporters of the light theory said the same in 2011 and 2024.',['jack84','fanti11','decaro24']],
+['d','Science cannot replicate the image','No one has matched every feature to general agreement. Luigi Garlaschelli says his life-size copy shows most of them, though he touched up the fingers by brush and says the method needs work. Thibault Heimburger, a doctor who studies the Shroud, called it the best copy so far. He says its shading and fine detail still fall short.',['sturp','garl','heim'],'You would not expect a workshop or lab to copy a miracle. A close copy would show how an image like this can be made. It would not show how this one was made.'],
+['h','No known process explains the whole image','Supported. A 1984 study tested contact, vapour, radiation, electric fields and carvings. Each matched some features and none matched all. Supporters of the light theory said the same in 2011 and 2024.',['jack84','fanti11','decaro24'],'The gap is what you would expect if the cause was not natural. The gap alone does not prove it, because an unknown natural process would leave the same gap.'],
 ['f','Scientists agree a burst of light made it','They do not. Giulio Fanti and Thomas McAvoy favour some kind of radiation, and McAvoy still calls the cause unknown. Ray Rogers of the 1978 team rejected strong radiation and argued for ordinary chemistry.',['corona','fanti11','mcavoy25','rogarn']],
-['f','A brilliant light is the only explanation left','Light is a serious candidate. Italian laser tests matched the shallow fibre colour on small pieces of linen. They did not make a body image, and the authors say the result cannot settle it. Body chemistry and a heated or rubbed carving each match other features.',['laser','maill','jack84','garl']],
-['f','It took 34 thousand trillion watts','The figure reported from the Italian lab was 34 trillion watts, a thousand times less. It estimates the laser power needed for the whole cloth. It is not a measurement of any event. An earlier paper by the same team, using longer pulses, put it at 270 billion. The video also gives 6.4 gigawatts, millions of times below its own first figure.',['watts','natgeo','laser1','@568|9:28','@3841|1:04:01']],
-['u','A faint backbone shows the light came from inside','None of the studies checked for this page support it. Treat it as an interpretation unless someone can point to a measurement.',[]],
+['f','A brilliant light is the only explanation left','Light is a serious candidate. Italian laser tests matched the shallow fibre colour on small pieces of linen. They did not make a body image, and the authors say the result cannot settle it. Body chemistry and a heated or rubbed carving each match other features.',['laser','maill','jack84','garl'],'Light is not the only theory. It is the one that best fits belief in a risen Jesus, and it does not need a natural source. The other theories explain parts of the image without a miracle, so the choice rests partly on what you believe is possible.'],
+['f','It took 34 thousand trillion watts','The figure reported from the Italian lab was 34 trillion watts, a thousand times less. It estimates the laser power needed for the whole cloth. It is not a measurement of any event. An earlier paper by the same team, using longer pulses, put it at 270 billion. The video also gives 6.4 gigawatts, millions of times below its own first figure.',['watts','natgeo','laser1','@568|9:28','@3841|1:04:01'],'The size of the number is not an objection. No power would be too great for God. The figure still has to be quoted correctly, and it describes a laser, not a miracle.'],
+['u','A faint backbone shows the light came from inside','None of the studies checked for this page support it. Treat it as an interpretation unless someone can point to a measurement.',[],'Light coming from within the body would suit this belief well. It still needs a measurement that shows the backbone is there.'],
 ['d','The stains are real blood','The 1978 team found hemoglobin and albumin. McCrone found pigment. It has not been shown to everyone\'s satisfaction that the blood is human. Giulio Fanti\'s 2024 paper supports real blood, but has one author and calls its medical story a working hypothesis.',['sturp','fanti','wiki']],
 ['f','It is type AB, the common type among Israeli Jews','About 8% of people in Israel are AB. That is higher than most places, yet it is still the least common group there. Bacteria carry the same markers, so old, unclean cloth can read AB with no blood on it. Researcher Kelly Kearse says the Shroud typing never went through a peer-reviewed journal. Fanti\'s 2024 paper does not report a blood type.',['abo','ab','fanti']],
 ['f','The DNA comes from the man on the cloth','A 2015 study found DNA from many people and 19 kinds of plant, some from the Americas. In 2026 the main human DNA turned out to match the scientist who took the samples in 1978. The authors say so many people have touched the cloth that finding its original DNA may not be possible.',['dna','dna26']],
@@ -338,7 +346,7 @@ const Q=[
 ['u','Skeptics who studied it became believers','Some did. Johnston says he was one. That is a reason to look closer, but a change of mind is not a test of the cloth.',['@646|10:46']]];
 $('filters').innerHTML=`<button data-k="" id="f-all">All ${Q.length}</button>`+Object.keys(V).map(k=>`<button data-k="${k}" id="f-${k}">${V[k]} (${Q.filter(q=>q[0]===k).length})</button>`).join('');
 const show=k=>{document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
- $('claims').innerHTML=Q.filter(q=>!k||q[0]===k).map(q=>`<article><p class="v">${V[q[0]]}</p><h3>${q[1]}</h3><p>${q[2]}</p>${q[3].length?`<small>${q[3].map(a).join(' · ')}</small>`:''}</article>`).join('')};
+ $('claims').innerHTML=Q.filter(q=>!k||q[0]===k).map(q=>`<article><p class="v">${V[q[0]]}</p><h3>${q[1]}</h3><p>${q[2]}</p>${faith(q[4])}${q[3].length?`<small>${q[3].map(a).join(' · ')}</small>`:''}</article>`).join('')};
 $('filters').addEventListener('click',e=>{if(e.target.dataset.k!==undefined)show(e.target.dataset.k)});show('');
 $('src').innerHTML=Object.keys(L).map(k=>`<li>${a(k)} (${L[k][2]})</li>`).join('');
 }
