@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shroud of Turin, tested</title>
+<meta name="description" content="Is the Shroud of Turin real? Compare the dating tests, the theories of how the image formed, and 22 popular claims checked against their sources.">
+<link rel="canonical" href="https://cr8ton.github.io/shroud-of-turin/">
+<meta property="og:url" content="https://cr8ton.github.io/shroud-of-turin/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Is the Shroud of Turin real? Check the evidence yourself">
+<meta property="og:description" content="Is the Shroud of Turin real? Compare the dating tests, the theories of how the image formed, and 22 popular claims checked against their sources.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%236d0f1f'/%3E%3Crect x='11' y='4' width='10' height='24' fill='%23e6d3a7'/%3E%3C/svg%3E">
+<meta name="claude:search" content="An interactive explainer on the Shroud of Turin for skeptics. Explore a drawing of the cloth, compare the dates each test gave, see how three radiocarbon labs agreed or disagreed, change the temperature behind the X-ray date, compare theories of how the image formed, try your own odds for a burst of light, and filter popular claims by how well they hold up. Crimson and linen colours. Also a claim checker, evidence map or fact check.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Marcellus&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0c0f);--ink:light-dark(#24110f,#f6ece0);--soft:light-dark(#655250,#cbb7ac);--line:light-dark(#dccfc9,#4b2d31);--hot:light-dark(#8c1328,#f0c987);--band:light-dark(#f3e6c8,#2b1519);--red:#6d0f1f;--linen:#e6d3a7}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+section,header,footer{padding:clamp(36px,5vw,68px) max(5vw,16px)}
+section>*,header>*,footer>*{max-width:1240px;margin-inline:auto}
+h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}
+h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:19px;line-height:1.3}
+section>h2,header>h1,footer>h2{margin-inline:auto}
+p{margin:.6em 0;max-width:68ch}
+section>p,header>p,footer>p{max-width:1240px;margin-inline:auto}section>p>span,header>p>span,footer>p>span{display:block;max-width:68ch}
+a{color:var(--hot);text-underline-offset:3px}
+small,.note{font-size:14px;color:var(--soft)}
+button{font:600 15px/1.2 Figtree,system-ui,sans-serif;min-height:44px;padding:8px 15px;border-radius:6px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:var(--bg)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-block:18px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px 48px;margin-top:20px}
+header{background:var(--red);color:#fff;--hot:var(--linen);--bg:var(--red);--soft:#ecd3cc}
+.scroll{overflow-x:auto}
+#cloth{display:block;width:100%;min-width:700px;height:auto;margin-top:24px}
+#art{transition:filter .5s}#cloth.neg #art{filter:grayscale(1) invert(1) contrast(1.25)}
+.pin{cursor:pointer}.pin circle{fill:var(--red);stroke:#fff;stroke-width:2}.pin text{fill:#fff;font:700 12px Figtree,sans-serif;text-anchor:middle}.pin.on circle{fill:#fff;stroke:var(--red)}.pin.on text{fill:var(--red)}
+#spot{min-height:8.5em}#spot p{font-size:18px}
+.band{background:var(--band)}
+.date{padding:14px 0;border-top:1px solid var(--line)}
+.date b{display:block}
+.track{position:relative;height:26px;margin-top:6px;background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat}
+.track i{position:absolute;top:6px;height:14px;min-width:6px;border-radius:4px;background:var(--hot)}
+.track i.weak{background:none;border:2px dashed var(--hot)}
+.track u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.axis{position:relative;height:24px;font-size:13px;color:var(--soft)}.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}.axis span:first-child{transform:none}.axis span:last-child{transform:translateX(-100%)}
+.lab{display:grid;grid-template-columns:64px 1fr 82px;gap:12px;align-items:center;height:46px;font-size:15px}
+.lab div{position:relative;height:100%;border-inline:1px solid var(--line)}
+.lab s{position:absolute;top:22px;height:2px;background:var(--hot)}.lab em{position:absolute;top:16px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--hot)}
+.lab b{text-align:right;white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--hot)}
+.big{font:400 clamp(38px,6vw,60px)/1.05 Marcellus,Georgia,serif;color:var(--hot);margin:.1em 0}
+#claims{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:0 44px}
+#claims article{border-top:1px solid var(--line);padding:20px 0 24px}
+#claims p{font-size:16px}#claims .v{font-weight:700;color:var(--hot);font-size:15px;margin:0 0 4px}
+#theories article{border-top:1px solid var(--line);padding:20px 0;display:grid;gap:10px 32px}
+#theories p{margin:0;font-size:16px}#theories b{display:block;font-size:14px;color:var(--hot)}
+@media(min-width:860px){#theories article{grid-template-columns:1fr 1.7fr 1.7fr 1.2fr}}
+ul{padding-left:1.1em;margin:.8em 0}li{margin:.55em 0;max-width:66ch}
+footer{background:var(--red);color:#fff;--hot:var(--linen);--soft:#ecd3cc}
+footer ul{margin-inline:auto;columns:2 380px;column-gap:48px}footer li{font-size:15px;break-inside:avoid}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+
+<header>
+<h1>Is the Shroud of Turin real? Check the evidence yourself</h1>
+<p><span>Neither side has closed the case. The image still has no fully accepted explanation, and the best-known test dates the linen to the Middle Ages. Pick a spot on the cloth to see what was found there.</span></p>
+<div class="scroll" id="clothbox" tabindex="0" role="region" aria-label="Drawing of the Shroud, scrolls sideways on small screens">
+<svg id="cloth" viewBox="0 0 880 220" role="img" aria-label="Drawing of the Shroud: front and back images of a man lie head to head on a long linen cloth">
+<defs>
+<pattern id="weave" width="12" height="8" patternUnits="userSpaceOnUse"><path d="M0 8 6 0 12 8M0 4 3 0M9 0l3 4" fill="none" stroke="#a98d57" stroke-opacity=".32"/></pattern>
+<filter id="soft" x="-20%" y="-10%" width="140%" height="120%"><feGaussianBlur stdDeviation="3"/></filter>
+<filter id="face" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.1"/></filter>
+<g id="man" fill="#80501f" filter="url(#soft)">
+<path d="M-15 60Q-46 62-48 82L-38 150-33 196-30 262-23 336-7 336-3 262 0 206 3 262 7 336 23 336 30 262 33 196 38 150 48 82Q46 62 15 60Z" opacity=".5"/>
+<ellipse cx="0" cy="28" rx="18" ry="26" opacity=".5"/>
+<path d="M-6 2Q-24 6-22 34-21 50-28 66L-15 64Q-13 40-14 16ZM6 2Q24 6 22 34 21 50 28 66L15 64Q13 40 14 16ZM-10 48H10V68H-10Z" opacity=".62"/>
+<path d="M-26 92Q0 106 26 92L22 122Q0 130-22 122ZM-27 222-7 222-9 250-24 250ZM27 222 7 222 9 250 24 250Z" opacity=".4"/>
+</g></defs>
+<g id="art">
+<rect width="880" height="220" fill="#e3cf9f"/><rect width="880" height="220" fill="url(#weave)"/>
+<path d="M0 0H880V14Q440 4 0 16Z" fill="#b99a5e" opacity=".35"/>
+<g transform="translate(428 110) rotate(90)"><use href="#man"/>
+<g fill="none" stroke="#80501f" stroke-width="13" stroke-linecap="round" filter="url(#soft)" opacity=".62"><path d="M-46 84-55 140 9 187M46 84 55 140-9 181"/></g>
+<g filter="url(#face)" fill="#5d3510" opacity=".8"><path d="M-12 21h9v3h-9zM3 21h9v3H3zM-2 22h4l2 14h-8zM-9 40Q0 36 9 40L7 43Q0 40-7 43ZM-9 47Q0 51 9 47L5 58H-5Z"/><ellipse cx="-7" cy="27" rx="4" ry="2"/><ellipse cx="7" cy="27" rx="4" ry="2"/></g>
+<g fill="#8c1d16" opacity=".85"><path d="M1 6q5 2 1 5 5 2 1 6l-2-1q2-3-1-4 2-3 0-4zM25 108q9 2 7 14l-3 18-5-9zM-8 178l8 2-4 12-3-3zM-46 128l5 1-2 22-4-6zM46 126l5 2-4 22-4-5zM-14 322l5 2-3 12-4-2zM12 318l5 2-4 14-4-2z"/></g></g>
+<g transform="translate(452 110) rotate(-90)"><use href="#man"/>
+<g stroke="#8c1d16" stroke-width="2.4" stroke-linecap="round" opacity=".6" id="lash"></g>
+<path d="M-28 176Q0 168 28 177L26 181Q0 174-27 181Z" fill="#8c1d16" opacity=".7"/></g>
+<g fill="#4a2a12"><path d="M0 48H880v3H0zM0 169H880v3H0z" opacity=".55"/><path d="M92 36l26 14-26 14zM92 156l26 14-26 14zM318 36l-24 14 24 14zM318 156l-24 14 24 14zM562 36l24 14-24 14zM562 156l24 14-24 14zM788 36l-26 14 26 14zM788 156l-26 14 26 14z" opacity=".78"/></g>
+</g><g id="pins"></g></svg></div>
+<div class="row" id="spots"></div>
+<div id="spot" aria-live="polite"></div>
+<p class="note"><span>Drawing, not a photograph. Marker positions are approximate. The real cloth is about 4.4 by 1.1 metres.</span></p>
+</header>
+
+<section id="dates">
+<h2>The tests disagree by about 1,300 years</h2>
+<p><span>Each bar is the age range one study reported, except the second, which comes from written records. The solid line marks the crucifixion, about AD 30 to 33.</span></p>
+<div id="tl"></div>
+<div class="axis" id="axis"></div>
+<p class="note"><span>Dashed bars rest on methods or samples that other specialists have not accepted. The X-ray range is worked out from the paper's age of 20.2 ± 0.8 centuries. Vanillin loss also depends on storage temperature, and Rogers himself asked for new carbon dates.</span></p>
+</section>
+
+<section id="labs" class="band">
+<h2>The three 1988 labs matched on every cloth except the Shroud</h2>
+<p><span>Each lab also dated three control cloths of known age. Switch between them. This is the best scientific reason to ask for a retest. It is not proof of a first-century date.</span></p>
+<div class="row" id="samples"></div>
+<div class="two"><div id="labplot"></div><div id="labtext" aria-live="polite"></div></div>
+</section>
+
+<section id="xray">
+<h2>The X-ray date depends on the cloth's unknown past temperature</h2>
+<div class="two"><div>
+<p>In 2022 an Italian team measured how far one thread's cellulose had broken down. It matched linen from the siege of Masada, AD 55 to 74. Turning wear into years means assuming how warm the cloth was before its recorded history in Europe.</p>
+<p>The authors needed about 22.5 °C and 55% humidity for 13 centuries. Try other values.</p>
+</div><div>
+<label for="temp"><b>Average temperature before the 1300s: <output id="tempout"></output></b></label>
+<input type="range" id="temp" min="19" max="28" step="0.5" value="22.5">
+<p class="big" id="year"></p><p id="yeartext" aria-live="polite"></p>
+</div></div>
+<p class="note"><span>Simplified calculation for this page. It uses the study's activation energy (118.9 kJ/mol), holds humidity at 55%, and keeps the last seven centuries in Europe fixed. The authors ask for more samples and blind repeats at other labs.</span></p>
+</section>
+
+<section id="image" class="band">
+<h2>Light is one of several theories for the image, and none is proven</h2>
+<p><span>Each theory explains some features of the image and fails on others. Ultraviolet light is the closest lab match for the colour of single fibres. It has not made a body image, and nobody has found a source for it.</span></p>
+<div id="theories"></div>
+<p><span>Two members of the 1978 team split over light. Chemist Ray Rogers said strong radiation would have damaged the fibres and the blood. Physicist John Jackson answered that far ultraviolet stops at the fibre's surface. Later laser tests showed that it can colour the surface alone.</span></p>
+</section>
+
+<section id="odds">
+<h2>What are the odds it was a burst of light?</h2>
+<div class="two"><div>
+<p>We found no study that measures this. A real percentage needs two facts nobody has: how often such a burst happens, and how well light beats every other explanation, including ones not thought of yet.</p>
+<p>You can still see what your own assumptions add up to. An image with no explanation does not raise the odds of light by itself. Only evidence that fits light better than the rivals does.</p>
+</div><div>
+<label for="prior"><b>Chance you give light before looking at the image: <output id="priorout"></output></b></label>
+<input type="range" id="prior" min="0" max="6" step="1" value="4">
+<label for="fit"><b>Light fits the evidence better than everything else by: <output id="fitout"></output></b></label>
+<input type="range" id="fit" min="0" max="6" step="1" value="2">
+<p class="big" id="chance"></p><p id="chancetext" aria-live="polite"></p>
+</div></div>
+<p class="note"><span>The sliders open on an example, not on our estimate. The sum is Bayes' rule. It covers light as the cause of the image. It does not cover what made the light, or whose body it was.</span></p>
+</section>
+
+<section id="claimlist" class="band">
+<h2>Popular claims, checked against the sources</h2>
+<p><span>These come from online discussions and a 96-minute Michael Knowles interview with Dr. Jeremiah Johnston. Some are stronger than skeptics expect. Some need to be dropped or fixed.</span></p>
+<div class="row" id="filters"></div>
+<div id="claims"></div>
+</section>
+
+<section id="sides">
+<h2>The best case each way</h2>
+<div class="two"><div><h3>Reasons to take it seriously</h3><ul>
+<li>The 1978 research team found no paint, dye or stain that explains the image.</li>
+<li>Image darkness carries depth information. Ordinary photos do not behave that way in the same analyser.</li>
+<li>The colour is extremely shallow, under a thousandth of a millimetre on the thinnest fibres.</li>
+<li>The 1988 Shroud results scatter more than the labs' stated errors predict.</li>
+<li>One X-ray study found ageing that matches first-century linen.</li>
+<li>The closest lab match for the fibre colour took ultraviolet pulses that, the lab says, no known natural event produces.</li>
+</ul></div><div><h3>Reasons to doubt it</h3><ul>
+<li>Three labs dated the linen to AD 1260 to 1390. No later test has overturned that result.</li>
+<li>The clear historical record starts in Lirey, France, around 1355, inside that range.</li>
+<li>Nicole Oresme called it a fake, probably around 1370. A bishop of Troyes called it painted in 1389.</li>
+<li>A 2018 forensic test could not find one body position that produced all the blood flows. Critics dispute the method.</li>
+<li>A 2025 computer model fits a shallow carved relief better than a body. A 2026 rebuttal in the same journal disputes that too.</li>
+</ul></div></div>
+</section>
+
+<section id="settle" class="band">
+<h2>What would settle the date</h2>
+<div class="two">
+<div><h3>Sample several places</h3><p>Both the 1988 strip and the 2022 X-ray thread came from the same corner area. Nobody has published an accepted date from the middle of the cloth. Charred threads and the old backing cloth, removed in 2002 and kept in Turin, could be dated first with no new cutting.</p></div>
+<div><h3>Test blind</h3><p>Labs should not know which thread is the Shroud. The X-ray authors ask for this themselves.</p></div>
+<div><h3>Look for chlorine-36</h3><p>If a burst of neutrons skewed the carbon date, it should have left this isotope behind. That makes the idea testable.</p></div>
+</div>
+<p><span>Even a firm first-century date would show how old the linen is, not whose body it held. Whether it wrapped Jesus, and whether he rose, goes beyond what a lab can measure.</span></p>
+</section>
+
+<footer><h2>Sources</h2><ul id="src"></ul>
+<p class="note"><span>Checked December 2026. Each entry says how much of it was read. The neutron paper and the 2019 raw-data paper could not be opened in full. The bas-relief study, the Oresme study and the odds calculation are covered through news reports.</span></p></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i), yt=t=>`https://www.youtube.com/watch?v=OElbxDPsqpw&t=${t}s`;
+const L={
+nature:['Damon et al., Nature, 1989: radiocarbon dating','https://www.shroud.com/nature.htm','full text'],
+xray:['De Caro et al., Heritage, 2022: X-ray dating','https://www.mdpi.com/2571-9408/5/2/47','full text'],
+mcavoy:['McAvoy, Int. Journal of Archaeology, 2021: neutron hypothesis','https://www.sciencepublishinggroup.com/article/10.11648/j.ija.20210902.11','abstract only; the full paper was blocked'],
+fanti:['Fanti, 2024: blood evidence','https://www.clinsurggroup.us/articles/AHCRR-9-144.php','full text; same paper as the ResearchGate link'],
+sturp:['1978 research team (STURP), summary of conclusions, 1981','https://www.shroud.com/78conclu.htm','full text'],
+casa:['Casabianca et al., 2019: raw radiocarbon data, as quoted by Wikipedia','https://en.wikipedia.org/wiki/Radiocarbon_dating_of_the_Shroud_of_Turin','quoted passages only; the full paper needs a login'],
+stats:['Di Lazzaro et al., Entropy, 2020: review of the radiocarbon statistics','https://www.mdpi.com/1099-4300/22/9/926','full text'],
+rogers:['Rogers, Thermochimica Acta, 2005: the sample corner and vanillin','https://www.shroud.it/ROGERS-3.PDF','full text'],
+jull:['Freer-Waters & Jull, Radiocarbon, 2010: leftover sample','https://doi.org/10.1017/S0033822200056277','full text'],
+jull26:['Freer-Waters & Jull, npj Heritage Science, 2026: both leftover samples','https://www.nature.com/articles/s40494-026-02530-7','full text'],
+laser:['Di Lazzaro, 2015: ENEA laser experiments','https://www.shroud.com/pdfs/duemaggioDiLazzaroENG.pdf','full text'],
+laser1:['Di Lazzaro et al.: first ENEA laser paper, with a power estimate','https://www.shroud.com/pdfs/ohiodilazzaro.pdf','main results and conclusions'],
+jack84:['Jackson et al., Applied Optics, 1984: image theories tested','https://www.shroud.com/pdfs/Correlation%20of%20Image%20Intensity%20Jackson%20Jumper%20Ercoline%201984%20OCRsm.pdf','main tests and conclusions'],
+rogarn:['Rogers & Arnoldi, 2002: review that rejects radiation','https://shroud.com/pdfs/rogers2.pdf','image sections'],
+jprop:['Jackson & Propp, 2004: reply defending ultraviolet light','https://www.shroud.com/pdfs/jacksonpropp.pdf','full text'],
+maill:['Rogers & Arnoldi, 2003: body chemistry (Maillard reaction)','https://shroud.com/pdfs/rogers7.pdf','full text'],
+corona:['Fanti, 2008: electric discharge theory','https://shroud.com/pdfs/ohiofanti1.pdf','discussion and conclusions'],
+decaro24:['De Caro & Fanti, 2024: image properties and theories','https://apcz.umk.pl/SetF/article/download/51442/40173','theory sections and conclusions'],
+mcavoy25:['McAvoy, 2025: image analysis said to support radiation','https://www.sciencepg.com/article/10.11648/j.ija.20251301.17','full text'],
+sci:['Sci.News, 2011: ENEA report','https://www.sci.news/physics/scientists-suggest-turin-shroud-authentic.html','news report'],
+watts:['TVN24, 2011: 34 trillion watts (Polish)','https://tvn24.pl/swiat/calun-turynski-niemozliwy-do-podrobienia-ra195522-ls3536971','news report, secondhand'],
+natgeo:['National Geographic, 2015: pulse length and power','https://www.nationalgeographic.com/history/article/150417-shroud-turin-relics-jesus-catholic-church-religion-science','full text'],
+garl:['Garlaschelli, 2010: life-size reproduction','https://www.vof.se/wp-content/uploads/2024/09/JIST_2010_art00002_L_-Garlaschelli.pdf','full text'],
+heim:['Heimburger, 2009: comments on the reproduction','https://www.shroud.com/pdfs/thibault-lg.pdf','full text'],
+pollen:['Bottema, Paleo-aktueel, 1992: review of the pollen work (Dutch)','https://ugp.rug.nl/Paleo-aktueel/article/view/36817','full text'],
+dna:['Barcaccia et al., Scientific Reports, 2015: DNA in dust','https://www.nature.com/articles/srep14484','full text'],
+dna26:['Barcaccia et al., Scientific Reports, 2026: DNA in the 1978 samples','https://www.nature.com/articles/s41598-026-60684-7','full text'],
+ab:['Kearse, 2024: critique of AB blood typing','https://pmc.ncbi.nlm.nih.gov/articles/PMC12491371/','full text'],
+sud:['Sudarium of Oviedo, Wikipedia','https://en.wikipedia.org/wiki/Sudarium_of_Oviedo','reference article'],
+odds:['Greek City Times, 2026: the 200 billion to one figure','https://greekcitytimes.com/2026/04/10/200-billion-to-one-in-favour-the-mathematician-who-says-the-numbers-prove-the-shroud-of-turin-is-jesus/','news report; the original calculation was not found'],
+abo:['Blood types by country, Wikipedia','https://en.wikipedia.org/wiki/Blood_type_distribution_by_country','reference table'],
+wiki:['Shroud of Turin, Wikipedia: history, blood, weave','https://en.wikipedia.org/wiki/Shroud_of_Turin','reference article'],
+fringe:['Fringe theories about the Shroud, Wikipedia: 2013 fibre dates','https://en.wikipedia.org/wiki/Fringe_theories_about_the_Shroud_of_Turin','reference article'],
+bpa:['Borrini & Garlaschelli, 2018: bloodstain patterns','https://researchonline.ljmu.ac.uk/id/eprint/8813/3/A%20BPA%20approach%20to%20the%20Shroud%20of%20Turin.pdf','full text'],
+relief:['Vatican News, 2026: rebuttal of the bas-relief study','https://www.vaticannews.va/en/church/news/2026-02/shroud-turin-medieval-bas-relief-hypothesis-challenged.print.html','full article; the study itself was not read'],
+ores:['IFLScience, 2025: Oresme document','https://www.iflscience.com/670-year-old-manuscript-on-unexplained-phenomena-is-bad-news-for-believers-in-the-shroud-of-turin-80645','full article; the study itself was not read'],
+video:['Michael Knowles with Dr. Jeremiah Johnston','https://www.youtube.com/watch?v=OElbxDPsqpw','full automatic captions']};
+const a=k=>k.startsWith('@')?`<a href="${yt(k.slice(1).split('|')[0])}">Video at ${k.split('|')[1]}</a>`:`<a href="${L[k][1]}">${L[k][0]}</a>`;
+
+/* cloth */
+$('lash').innerHTML=[70,84,98,112,126,140,156,200,216,232,248,266,284].flatMap(y=>[-26,-15,15,26].map((x,i)=>`<path d="M${x+(y%3)} ${y+i%2*5}l${x<0?3:-3} 4"/>`)).join('');
+const S=[
+['Tested corner',30,196,'One corner supplied the 1988 strip','The labs shared a strip of about 1 by 7 cm. It was cut from one site, which the report says was clear of patches and charring. The 2022 X-ray thread came from the same area. So "they only tested one spot" is true, and it applies to both dates.'],
+['Face',402,72,'The face looks more lifelike as a negative','Light and dark are reversed on the cloth, which drew wide attention after it was first photographed in 1898. Image darkness also carries depth, so an image analyser turned it into a relief in the 1970s. Use the negative button to see the reversal.'],
+['Wrist and arms',222,78,'The stains test positive for blood parts','The 1978 team reported hemoglobin and serum albumin. Microscopist Walter McCrone examined samples and saw pigment, not blood. Whether the blood is human is still argued.'],
+['Side',300,192,'A wound that matches the Gospel account','A large stain sits at the ribs, as in John 19:34. A match with the story fits a real burial. It also fits an artist who knew the story.'],
+['Back',566,192,'Marks like whip wounds cover the back','Many small paired marks run from shoulders to legs. The 1978 team said direct contact with a body could explain these marks, but could not explain the detailed image of the face.'],
+['Burns',775,50,'Fire damage from 1532','Heat and molten silver burned through the folded cloth, leaving pairs of holes that were later patched. The 1988 sample was taken away from these visible patches.']];
+$('pins').innerHTML=S.map((s,i)=>`<g class="pin" data-i="${i}"><circle cx="${s[1]}" cy="${s[2]}" r="11"/><text x="${s[1]}" y="${s[2]+4}">${i+1}</text></g>`).join('');
+$('spots').innerHTML=S.map((s,i)=>`<button data-i="${i}" id="spot-${i}">${i+1}. ${s[0]}</button>`).join('')+'<button id="neg" aria-pressed="false">See as a negative</button>';
+const T={1:[402,94],2:[241,106],3:[314,146],4:[578,146]};
+$('pins').insertAdjacentHTML('afterbegin',Object.keys(T).map(i=>`<path d="M${S[i][1]} ${S[i][2]}L${T[i]}" stroke="#6d0f1f" stroke-width="2"/>`).join(''));
+const pick=(i,move)=>{const s=S[i];$('spot').innerHTML=`<h3>${s[3]}</h3><p>${s[4]}</p>`;
+ document.querySelectorAll('#spots [data-i]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
+ document.querySelectorAll('.pin').forEach(p=>p.classList.toggle('on',p.dataset.i==i));
+ const b=$('clothbox');if(move)b.scrollTo({left:s[1]/880*b.scrollWidth-b.clientWidth/2})};
+for(const id of['spots','pins'])$(id).addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(t)pick(+t.dataset.i,1)});
+$('neg').onclick=e=>e.target.setAttribute('aria-pressed',$('cloth').classList.toggle('neg'));
+pick(0);
+
+/* dates */
+const lo=-1000,hi=2000,X=y=>(y-lo)/(hi-lo)*100;
+$('tl').innerHTML=[
+['Radiocarbon, three labs, 1988','AD 1260 to 1390',1260,1390,0],
+['First clear public display, Lirey, France','about 1355',1350,1360,0],
+['X-ray ageing, one thread, 2022','about 80 BC to AD 80',-78,82,1],
+['Fibre tests on threads of disputed origin, 2013','300 BC to AD 400. The cloth\'s custodian rejected the samples',-300,400,1],
+['Loss of vanillin, Rogers, 2005','1,300 to 3,000 years old, so about 1000 BC to AD 700',-1000,700,1]
+].map(d=>`<div class="date"><b>${d[0]}</b>${d[1]}<div class="track"><i class="${d[4]?'weak':''}" style="left:${X(d[2])}%;width:${X(d[3])-X(d[2])}%"></i><u style="left:${X(31)}%"></u></div></div>`).join('');
+$('axis').innerHTML=[[-1000,'1000 BC'],[31,'AD 30–33'],[1000,'1000'],[2000,'2000']].map(t=>`<span style="left:${X(t[0])}%">${t[1]}</span>`).join('');
+
+/* labs: years before 1950, one standard error */
+const C=[
+['Shroud',[[646,31],[750,30],[676,24]],'The labs disagree','Oxford came out 104 radiocarbon years older than Arizona. The published test puts a spread this wide at about a 1 in 20 chance if the stated errors were right. A 2019 reanalysis of the raw data said the samples were not uniform and called for new dating. Its authors also said a medieval date was still possible.','Even the oldest of the three results is still medieval. The scatter weakens the claimed precision. It does not move the cloth back 1,300 years.'],
+['Nubian linen, 1000s–1100s',[[927,32],[940,30],[941,23]],'The labs agree','All three results fall within 14 years.','Same labs, same methods, same year.'],
+['Mummy linen, about 2,000 years old',[[1995,46],[1980,35],[1940,30]],'The labs agree','The spread is 55 years, which the stated errors cover.','The labs could recognise linen about 2,000 years old when they had it.'],
+['French cope, about 1300',[[722,43],[755,30],[685,34]],'The labs agree well enough','The spread is 70 years. The published test finds that unremarkable, at about 30%.','This cloth is close in age to the 1988 Shroud date.']];
+$('samples').innerHTML=C.map((c,i)=>`<button data-i="${i}" id="sample-${i}">${c[0]}</button>`).join('');
+const lab=i=>{const c=C[i],m=c[1].reduce((s,r)=>s+r[0],0)/3,p=v=>(v-m+120)/2.4;
+ document.querySelectorAll('#samples button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ $('labplot').innerHTML=c[1].map((r,j)=>`<div class="lab"><span>${['Arizona','Oxford','Zurich'][j]}</span><div><s style="left:${p(r[0]-r[1])}%;width:${r[1]/1.2}%"></s><em style="left:${p(r[0])}%"></em></div><b>${r[0]} ± ${r[1]}</b></div>`).join('')+'<p class="note">Radiocarbon years before 1950, before calibration. Every view spans 240 years, so spreads compare fairly.</p>';
+ $('labtext').innerHTML=`<h3>${c[2]}</h3><p>${c[3]}</p><p>${c[4]}</p>`};
+$('samples').addEventListener('click',e=>{if(e.target.dataset.i)lab(+e.target.dataset.i)});lab(0);
+
+/* X-ray: Arrhenius scaling from the paper's 13.2 centuries at 22.5 °C */
+const early=t=>13.2*Math.exp(118900/8.314*(1/(t+273.15)-1/295.65));
+const heat=()=>{const t=+$('temp').value,n=early(t),y=Math.round((2022-(7+n)*100)/10)*10;
+ $('tempout').textContent=t.toFixed(1)+' °C';$('year').textContent=y>0?'about AD '+y:y<0?'about '+(-y)+' BC':'about AD 1';
+ $('yeartext').textContent=`That takes ${n.toFixed(1)} centuries of ageing before the 1300s. `+(t<22?'Cooler storage makes the same wear look much older.':t>23?'Warmer storage makes the same wear look younger. Even the top of this range does not reach the 1200s.':'This is close to what the authors assumed.')};
+$('temp').oninput=heat;heat();
+
+/* image theories */
+$('theories').innerHTML=[
+['Ultraviolet light or other energy','Far-ultraviolet laser pulses coloured only the thin outer skin of linen fibres, with coloured fibres beside plain ones. Light also works without touching.','No known natural event makes such pulses. Even supporters say a dead body cannot. In 1984 a glowing plaster face gave either one flat tone or a blurred relief.','Small pieces of linen. No body image.',['laser','jack84','decaro24']],
+['Gases from a body reacting with the cloth','Ammonia turned natural residues on traditionally made linen golden. Only the fibre surfaces changed, and no great heat was needed.','Gases spread out, so a 1984 test lost the fine detail of the face. Critics add that the cloth shows no signs of decay.','Small spots on linen. No body image.',['maill','jack84','decaro24']],
+['A shallow carving, heated or rubbed','The 1984 team said a hot carving could give the depth effect, the sharp detail and similar chemistry. A rubbed carving helped make a life-size copy.','Heat soaks through to the back of the cloth. A critic says the rubbed copy misses the soft shading and thread-level colour.','A life-size copy with a face and body, 2010.',['jack84','garl','heim']],
+['Direct contact with a body','Touching gives sharp detail.','It gives colour or no colour, with little in between. The image also appears where the cloth probably did not touch.','A plaster face, 1984.',['jack84','decaro24']],
+['Paint','Microscopist Walter McCrone reported pigment.','The 1978 team found no paint, dye or stain that explains the image.','Full-size shaded drawings by forensic artists, 1984. Their depth was less exact.',['sturp','jack84','wiki']],
+['Two or more processes together','A simulated mix of contact and spreading gave a better face than either alone in 1984. Rogers also expected a mix.','Nobody has shown a mix that matches everything.','A simulated face, 1984.',['jack84','rogarn']]
+].map(t=>`<article><h3>${t[0]}</h3><p><b>Strongest point</b>${t[1]}</p><p><b>Biggest problem</b>${t[2]}</p><p><b>Best test so far</b>${t[3]}<br><small>${t[4].map(a).join(' · ')}</small></p></article>`).join('');
+
+/* odds: posterior = prior odds x fit */
+const PR=[1e6,1e5,1e4,1e3,100,10,2],FT=[1,3,10,30,100,1000,10000];
+const odds=()=>{const n=PR[$('prior').value],k=FT[$('fit').value],o=k/(n-1),p=o/(1+o)*100;
+ $('priorout').textContent=`1 in ${n.toLocaleString('en')}`;$('fitout').textContent=k>1?`${k.toLocaleString('en')} times`:'not at all';
+ $('chance').textContent=p<.01?'under 0.01%':p>99.9?'over 99.9%':`about ${+p.toPrecision(p<1?1:p>99?3:2)}%`;
+ $('chancetext').textContent=k>1?`That is where a 1 in ${n.toLocaleString('en')} start ends up when light fits ${k.toLocaleString('en')} times better.`:'With no better fit, the evidence leaves your starting chance unchanged.'};
+$('prior').oninput=$('fit').oninput=odds;odds();
+
+/* claims */
+const V={h:'● Holds up',d:'◐ Disputed',u:'○ Unproven',f:'✕ Needs correcting'};
+const Q=[
+['h','The 1988 test sampled only one corner','True. One strip was divided among three labs. The 1986 plan had named seven institutions.',['nature','stats','@1045|17:25']],
+['d','That corner was a medieval patch','Raymond Rogers found dye, gum and cotton on threads from that corner, and not on the main cloth. The Arizona lab examined its two leftover pieces in 2010 and 2026. It found no dye or repair, and a weave that matches the main cloth. One of those authors worked on the 1988 test. By our estimate, about three-quarters of the sample would have to be 1500s thread to make first-century linen look this young.',['rogers','jull','jull26','stats']],
+['h','The 1988 results were averaged even though they differed','True. The raw data only came out in 2017. A 2020 review found that ages shift by about 50 years per centimetre along the strip, so one average is not sound. Its authors say this does not show whether the cloth is medieval. All three labs still landed in the Middle Ages.',['nature','stats','casa']],
+['f','Samples from the middle test 2,000 years old','We found no accepted study that dates threads from the middle. The 2022 X-ray sample came from the same corner area as the 1988 strip.',['xray']],
+['f','X-rays on threads from all over date it to AD 33','The study used one thread, about 0.5 by 1 mm. It reports about 20 centuries, give or take 80 years, and only with an assumed temperature and humidity. It cannot pick out AD 33.',['xray','@1099|18:19']],
+['u','Radiation made the carbon date look too young','One paper argues that neutrons could shift the date and explain the uneven glow under UV light. It is a hypothesis with a test attached, not a new date.',['mcavoy']],
+['h','The image sits only on the outermost fibres','Supported. The thinnest colouring is under a micrometre deep. That is hard to do with liquid paint, which soaks in.',['sci','laser']],
+['h','The image holds 3D information','Supported. The 1978 team confirmed it with an image analyser. It does not prove a body made the image, since a shallow carving has also been proposed.',['sturp','relief']],
+['d','Science cannot replicate the image','No one has matched every feature to general agreement. Luigi Garlaschelli says his life-size copy shows most of them, though he touched up the fingers by brush and says the method needs work. Thibault Heimburger, a doctor who studies the Shroud, called it the best copy so far. He says its shading and fine detail still fall short.',['sturp','garl','heim']],
+['h','No known process explains the whole image','Supported. A 1984 study tested contact, vapour, radiation, electric fields and carvings. Each matched some features and none matched all. Supporters of the light theory said the same in 2024.',['jack84','decaro24']],
+['f','Scientists agree a burst of light made it','They do not. Giulio Fanti and Thomas McAvoy favour some kind of radiation, and McAvoy still calls the cause unknown. Ray Rogers of the 1978 team rejected strong radiation and argued for ordinary chemistry.',['corona','mcavoy25','rogarn']],
+['f','A brilliant light is the only explanation left','Light is a serious candidate. Italian laser tests matched the shallow fibre colour on small pieces of linen. They did not make a body image, and the authors say the result cannot settle it. Body chemistry and a heated or rubbed carving each match other features.',['laser','maill','jack84','garl']],
+['f','It took 34 thousand trillion watts','The figure reported from the Italian lab was 34 trillion watts, a thousand times less. It estimates the laser power needed for the whole cloth. It is not a measurement of any event. An earlier paper by the same team, using longer pulses, put it at 270 billion. The video also gives 6.4 gigawatts, millions of times below its own first figure.',['watts','natgeo','laser1','@568|9:28','@3841|1:04:01']],
+['u','A faint backbone shows the light came from inside','None of the studies checked for this page support it. Treat it as an interpretation unless someone can point to a measurement.',[]],
+['d','The stains are real blood','The 1978 team found hemoglobin and albumin. McCrone found pigment. It has not been shown to everyone\'s satisfaction that the blood is human. Giulio Fanti\'s 2024 paper supports real blood, but has one author and calls its medical story a working hypothesis.',['sturp','fanti','wiki']],
+['f','It is type AB, the common type among Israeli Jews','About 8% of people in Israel are AB. That is higher than most places, yet it is still the least common group there. Bacteria carry the same markers, so old, unclean cloth can read AB with no blood on it. Researcher Kelly Kearse says the Shroud typing never went through a peer-reviewed journal. Fanti\'s 2024 paper does not report a blood type.',['abo','ab','fanti']],
+['f','The DNA comes from the man on the cloth','A 2015 study found DNA from many people and 19 kinds of plant, some from the Americas. In 2026 the main human DNA turned out to match the scientist who took the samples in 1978. The authors say so many people have touched the cloth that finding its original DNA may not be possible.',['dna','dna26']],
+['d','Its pollen comes from Jerusalem','Max Frei listed 58 plants, many from the Near East. Pollen specialist Sytze Bottema replied that most grains can only be matched to a family or genus found across the Mediterranean. He also asked why olive was missing from the list. Olive made up about 30% of the pollen in Roman-era Galilee.',['fringe','pollen','@2609|43:29']],
+['u','The linen is Middle Eastern','The evidence leans the other way. The Shroud has Z-twist thread in a three-to-one herringbone. Linen found in Israel, up to the medieval period, is normally S-twist in a plain weave. The weave is a puzzle for both sides, though. The 2026 textile study calls it highly unusual for medieval linen too.',['wiki','jull26']],
+['u','The Oviedo face cloth proves an older date','The video says its stains match the Shroud exactly in shape and blood type. Kearse notes that no wide group of bloodstain experts has checked the match. Repeated carbon tests date the Oviedo cloth itself to about AD 700. Spanish forensic tests reported in 2009 found no blood on it.',['sud','ab','@1473|24:33']],
+['u','The odds are 200 billion to one that it is Jesus','Mathematician Bruno Barberis combined estimated chances for details such as the wounds and the burial. As reported, the sum assumes the cloth held a real crucified man. It does not test the main alternative, an artist following the Gospels.',['odds','@3661|1:01:01']],
+['u','Skeptics who studied it became believers','Some did. Johnston says he was one. That is a reason to look closer, but a change of mind is not a test of the cloth.',['@646|10:46']]];
+$('filters').innerHTML=`<button data-k="" id="f-all">All ${Q.length}</button>`+Object.keys(V).map(k=>`<button data-k="${k}" id="f-${k}">${V[k]} (${Q.filter(q=>q[0]===k).length})</button>`).join('');
+const show=k=>{document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+ $('claims').innerHTML=Q.filter(q=>!k||q[0]===k).map(q=>`<article><p class="v">${V[q[0]]}</p><h3>${q[1]}</h3><p>${q[2]}</p>${q[3].length?`<small>${q[3].map(a).join(' · ')}</small>`:''}</article>`).join('')};
+$('filters').addEventListener('click',e=>{if(e.target.dataset.k!==undefined)show(e.target.dataset.k)});show('');
+$('src').innerHTML=Object.keys(L).map(k=>`<li>${a(k)} (${L[k][2]})</li>`).join('');
+}
+</script></body></html>
